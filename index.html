@@ -175,12 +175,12 @@
 
     .sleigh-track {
       position: fixed;
-      top: 56px;
+      top: 112px;
       left: 0;
       width: 100%;
-      height: 54px;
+      height: 46px;
       pointer-events: none;
-      z-index: 40;
+      z-index: 25;
       overflow: hidden;
     }
 
@@ -714,22 +714,11 @@
       font-weight: 700;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
     .field {
       display: flex;
       flex-direction: column;
       gap: 6px;
       margin-bottom: 12px;
-    }
-
-    .form-grid .field {
-      margin-bottom: 0;
     }
 
     label {
@@ -739,8 +728,7 @@
     }
 
     input,
-    select,
-    textarea {
+    select {
       width: 100%;
       padding: 12px 14px;
       border-radius: var(--radius-sm);
@@ -753,20 +741,13 @@
       transition: border-color 0.2s ease;
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 112px;
-      line-height: 1.45;
-    }
-
     input[type="file"] {
       padding: 10px;
       font-size: 13px;
     }
 
     input:focus,
-    select:focus,
-    textarea:focus {
+    select:focus {
       border-color: var(--gold-bright);
     }
 
@@ -932,12 +913,6 @@
       font-size: 14px;
     }
 
-    .occupied-item span {
-      display: block;
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
     .fx-paused .christmas-lights,
     .fx-paused .snow-layer,
     .fx-paused .sleigh-track {
@@ -945,10 +920,6 @@
     }
 
     @media (max-width: 640px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-
       .numbers-grid {
         gap: 5px;
       }
@@ -1151,45 +1122,8 @@
           Marcar ou Liberar Número (1 a 100)
         </h3>
         <p class="section-subtitle">
-          Escolha se o cliente veio por mensagem do WhatsApp ou se o Isaac vai preencher o nome e telefone manualmente.
+          Escolha o número, a situação da reserva e preencha manualmente o nome da pessoa.
         </p>
-
-        <div class="field">
-          <label for="admEntryModeSelect">Como o cliente foi registrado?</label>
-          <select id="admEntryModeSelect">
-            <option value="whatsapp">Colar Mensagem do WhatsApp</option>
-            <option value="manual">Cliente Manual (Sem mensagem — Isaac preenche nome e telefone)</option>
-          </select>
-        </div>
-
-        <div id="admWhatsappPasteBox">
-          <div class="field">
-            <label for="admWhatsappPasteInput">Colar Mensagem do WhatsApp</label>
-            <textarea
-              id="admWhatsappPasteInput"
-              placeholder="Ex.: Olá Isaac! Quero participar da *Rifa de Natal — Navalhas Barber Shop*.&#10;&#10;👤 *Nome:* Geovani&#10;📱 *Telefone:* 11969428501&#10;🎟️ *Números escolhidos:* 33&#10;💰 *Valor total (R$ 15,00/ponto):* R$ 15,00"
-            ></textarea>
-          </div>
-
-          <div class="adm-actions-row" style="margin-bottom: 14px;">
-            <button type="button" id="btnParseWhatsappMsg" class="btn-secondary">
-              📋 Preencher Campos da Mensagem
-            </button>
-            <button type="button" id="btnClearWhatsappPaste" class="btn-secondary">
-              Limpar Mensagem
-            </button>
-          </div>
-          <div id="admPasteFeedback" class="feedback-msg"></div>
-        </div>
-
-        <div id="admManualNoticeBox" style="display: none; margin-bottom: 12px;">
-          <p class="section-subtitle" style="margin-bottom: 8px; color: var(--gold-bright);">
-            ✍️ Modo manual ativo: escolha o número e a situação, e preencha o nome e o telefone do cliente abaixo.
-          </p>
-          <button type="button" id="btnPrepareManualClient" class="btn-secondary">
-            Limpar Nome e Telefone para Novo Cliente
-          </button>
-        </div>
 
         <div class="adm-filter-bar">
           <button type="button" id="filterAllNumbers" class="filter-pill active">
@@ -1206,22 +1140,16 @@
         </div>
 
         <div class="field">
-          <label for="admStatusSelect">Situação</label>
+          <label for="admStatusSelect">Situação da reserva</label>
           <select id="admStatusSelect">
             <option value="taken">Comprado / Ocupado</option>
             <option value="available">Disponível / Livre</option>
           </select>
         </div>
 
-        <div class="form-grid">
-          <div class="field">
-            <label for="admBuyerName">Nome do comprador</label>
-            <input type="text" id="admBuyerName" placeholder="Digite o nome do cliente" />
-          </div>
-          <div class="field">
-            <label for="admBuyerPhone">Telefone do comprador</label>
-            <input type="tel" id="admBuyerPhone" placeholder="Ex.: 11999998888" />
-          </div>
+        <div class="field">
+          <label for="admBuyerName">Nome da pessoa</label>
+          <input type="text" id="admBuyerName" placeholder="Digite o nome da pessoa" />
         </div>
 
         <div class="adm-actions-row">
@@ -1235,26 +1163,20 @@
         <div class="adm-divider"></div>
 
         <h3 style="font-size:16px;color:var(--gold-bright);margin-bottom:8px;">
-          Registrar Ganhador da Rifa
+          Registrar Ganhador do Sorteio
         </h3>
         <p class="section-subtitle">
-          Preencha o número sorteado, o nome do ganhador e o telefone para exibir no topo do site.
+          Escolha o número do sorteio e o nome da pessoa para exibir no topo do site.
         </p>
 
-        <div class="form-grid">
-          <div class="field">
-            <label for="winnerNumberSelect">Número ganhador</label>
-            <select id="winnerNumberSelect"></select>
-          </div>
-          <div class="field">
-            <label for="winnerPhoneInput">Telefone do ganhador</label>
-            <input type="tel" id="winnerPhoneInput" placeholder="Ex.: 11988887777" />
-          </div>
+        <div class="field">
+          <label for="winnerNumberSelect">Número do sorteio</label>
+          <select id="winnerNumberSelect"></select>
         </div>
 
         <div class="field">
-          <label for="winnerNameInput">Nome do ganhador</label>
-          <input type="text" id="winnerNameInput" placeholder="Nome completo do ganhador" />
+          <label for="winnerNameInput">Nome da pessoa ganhadora</label>
+          <input type="text" id="winnerNameInput" placeholder="Nome da pessoa ganhadora" />
         </div>
 
         <div class="adm-actions-row">
@@ -1290,7 +1212,7 @@
     <section id="checkoutSection" class="card">
       <h2 class="section-title">Finalizar Reserva no WhatsApp</h2>
       <p class="section-subtitle">
-        Preencha seu nome e telefone para enviar sua escolha diretamente para o WhatsApp do Isaac (<strong>+55 11 91024-9213</strong>) e combinar o pagamento de <strong>R$ 15,00</strong> por ponto.
+        Preencha seu nome para enviar sua escolha diretamente para o WhatsApp do Isaac (<strong>+55 11 91024-9213</strong>) e combinar o pagamento de <strong>R$ 15,00</strong> por ponto.
       </p>
 
       <div class="selection-summary">
@@ -1306,27 +1228,15 @@
       </div>
 
       <form id="reservationForm">
-        <div class="form-grid">
-          <div class="field">
-            <label for="customerName">Seu nome completo</label>
-            <input
-              type="text"
-              id="customerName"
-              name="customerName"
-              placeholder="Digite seu nome"
-              required
-            />
-          </div>
-          <div class="field">
-            <label for="customerPhone">Seu telefone (WhatsApp)</label>
-            <input
-              type="tel"
-              id="customerPhone"
-              name="customerPhone"
-              placeholder="Ex.: (11) 99999-9999"
-              required
-            />
-          </div>
+        <div class="field">
+          <label for="customerName">Seu nome completo</label>
+          <input
+            type="text"
+            id="customerName"
+            name="customerName"
+            placeholder="Digite seu nome"
+            required
+          />
         </div>
 
         <button type="submit" class="btn-whatsapp-submit">
@@ -1393,7 +1303,6 @@
     const selectedChipsContainer = document.getElementById('selectedChipsContainer');
     const reservationForm = document.getElementById('reservationForm');
     const customerNameInput = document.getElementById('customerName');
-    const customerPhoneInput = document.getElementById('customerPhone');
     const checkoutFeedback = document.getElementById('checkoutFeedback');
     const btnJumpToBoard = document.getElementById('btnJumpToBoard');
 
@@ -1418,28 +1327,17 @@
     const btnResetCover = document.getElementById('btnResetCover');
     const admCoverFeedback = document.getElementById('admCoverFeedback');
 
-    const admEntryModeSelect = document.getElementById('admEntryModeSelect');
-    const admWhatsappPasteBox = document.getElementById('admWhatsappPasteBox');
-    const admManualNoticeBox = document.getElementById('admManualNoticeBox');
-    const btnPrepareManualClient = document.getElementById('btnPrepareManualClient');
-    const admWhatsappPasteInput = document.getElementById('admWhatsappPasteInput');
-    const btnParseWhatsappMsg = document.getElementById('btnParseWhatsappMsg');
-    const btnClearWhatsappPaste = document.getElementById('btnClearWhatsappPaste');
-    const admPasteFeedback = document.getElementById('admPasteFeedback');
-
     const filterAllNumbersBtn = document.getElementById('filterAllNumbers');
     const filterFreeNumbersBtn = document.getElementById('filterFreeNumbers');
     const admNumberSelect = document.getElementById('admNumberSelect');
     const admStatusSelect = document.getElementById('admStatusSelect');
     const admBuyerName = document.getElementById('admBuyerName');
-    const admBuyerPhone = document.getElementById('admBuyerPhone');
     const btnSaveAdmNumber = document.getElementById('btnSaveAdmNumber');
     const btnToggleAdmNumber = document.getElementById('btnToggleAdmNumber');
     const admNumberFeedback = document.getElementById('admNumberFeedback');
 
     const winnerNumberSelect = document.getElementById('winnerNumberSelect');
     const winnerNameInput = document.getElementById('winnerNameInput');
-    const winnerPhoneInput = document.getElementById('winnerPhoneInput');
     const btnSaveWinner = document.getElementById('btnSaveWinner');
     const btnClearWinner = document.getElementById('btnClearWinner');
     const admWinnerFeedback = document.getElementById('admWinnerFeedback');
@@ -1452,32 +1350,6 @@
       if (!opened) {
         window.location.href = BARBERSHOP_URL;
       }
-    });
-
-    function updateAdmEntryModeUI() {
-      const isManual = admEntryModeSelect.value === 'manual';
-      admWhatsappPasteBox.style.display = isManual ? 'none' : 'block';
-      admManualNoticeBox.style.display = isManual ? 'block' : 'none';
-      admPasteFeedback.textContent = '';
-    }
-
-    admEntryModeSelect.addEventListener('change', () => {
-      updateAdmEntryModeUI();
-      if (admEntryModeSelect.value === 'manual') {
-        admBuyerName.value = '';
-        admBuyerPhone.value = '';
-        admStatusSelect.value = 'taken';
-        admBuyerName.focus();
-      }
-    });
-
-    btnPrepareManualClient.addEventListener('click', () => {
-      admBuyerName.value = '';
-      admBuyerPhone.value = '';
-      admStatusSelect.value = 'taken';
-      admNumberFeedback.className = 'feedback-msg';
-      admNumberFeedback.textContent = 'Campos limpos para preencher manualmente o nome, telefone, número e situação.';
-      admBuyerName.focus();
     });
 
     function initSnowfall() {
@@ -1527,65 +1399,6 @@
         style: 'currency',
         currency: 'BRL'
       });
-    }
-
-    function parseWhatsappReservationMessage(rawText) {
-      const text = String(rawText || '').replace(/\r/g, '');
-      const cleanLine = (line) => line.replace(/^\s*[^\wÀ-ÿ*]+\s*/, '').trim();
-
-      let name = '';
-      let phone = '';
-      const numbers = [];
-
-      const lines = text.split('\n');
-      lines.forEach((line) => {
-        const normalized = line.replace(/\*/g, '').trim();
-        const nameMatch = normalized.match(/nome\s*:\s*(.+)$/i);
-        if (nameMatch) {
-          name = nameMatch[1].trim();
-        }
-
-        const phoneMatch = normalized.match(/telefone\s*:\s*(.+)$/i);
-        if (phoneMatch) {
-          phone = phoneMatch[1].trim();
-        }
-
-        const numsMatch = normalized.match(/n[úu]meros?\s*(?:escolhidos?)?\s*:\s*(.+)$/i);
-        if (numsMatch) {
-          const matches = numsMatch[1].match(/\b(100|[1-9]?\d)\b/g) || [];
-          matches.forEach((m) => {
-            const val = Number(m);
-            if (val >= 1 && val <= 100 && !numbers.includes(val)) {
-              numbers.push(val);
-            }
-          });
-        }
-      });
-
-      if (!name) {
-        const fallbackName = text.match(/\*?Nome\*?\s*:\s*([^\n*]+)/i);
-        if (fallbackName) name = cleanLine(fallbackName[1]);
-      }
-
-      if (!phone) {
-        const fallbackPhone = text.match(/\*?Telefone\*?\s*:\s*([^\n*]+)/i);
-        if (fallbackPhone) phone = cleanLine(fallbackPhone[1]);
-      }
-
-      if (numbers.length === 0) {
-        const fallbackNums = text.match(/\*?N[úu]meros?\s*escolhidos?\*?\s*:\s*([^\n*]+)/i);
-        if (fallbackNums) {
-          const matches = fallbackNums[1].match(/\b(100|[1-9]?\d)\b/g) || [];
-          matches.forEach((m) => {
-            const val = Number(m);
-            if (val >= 1 && val <= 100 && !numbers.includes(val)) {
-              numbers.push(val);
-            }
-          });
-        }
-      }
-
-      return { name, phone, numbers };
     }
 
     function saveLocalBackup(state) {
@@ -1722,7 +1535,6 @@
         opt.textContent = 'Nenhum número livre disponível no filtro';
         admNumberSelect.appendChild(opt);
         admBuyerName.value = '';
-        admBuyerPhone.value = '';
         return;
       }
 
@@ -1740,11 +1552,9 @@
       if (info) {
         admStatusSelect.value = 'taken';
         admBuyerName.value = info.name || '';
-        admBuyerPhone.value = info.phone || '';
       } else {
         admStatusSelect.value = 'available';
         admBuyerName.value = '';
-        admBuyerPhone.value = '';
       }
     }
 
@@ -1818,9 +1628,7 @@
 
       winnerBanner.classList.add('active');
       winnerHeading.textContent = `Número ${padNum(w.number)} — ${w.name}`;
-      winnerDetails.textContent = w.phone
-        ? `Contato registrado: ${w.phone} • Parabéns ao ganhador da Rifa de Natal da Navalhas Barber Shop!`
-        : 'Parabéns ao ganhador da Rifa de Natal da Navalhas Barber Shop!';
+      winnerDetails.textContent = 'Parabéns ao ganhador do sorteio da Rifa de Natal da Navalhas Barber Shop!';
     }
 
     function renderOccupiedList() {
@@ -1842,10 +1650,7 @@
         row.className = 'occupied-item';
 
         const textWrap = document.createElement('div');
-        textWrap.innerHTML = `
-          <strong>#${padNum(num)} — ${escapeHtml(info.name || 'Comprador não informado')}</strong>
-          <span>${escapeHtml(info.phone || 'Sem telefone')}</span>
-        `;
+        textWrap.innerHTML = `<strong>#${padNum(num)} — ${escapeHtml(info.name || 'Comprador não informado')}</strong>`;
 
         const editBtn = document.createElement('button');
         editBtn.type = 'button';
@@ -1897,7 +1702,6 @@
       checkoutFeedback.textContent = '';
 
       const name = customerNameInput.value.trim();
-      const phone = customerPhoneInput.value.trim();
       const sorted = Array.from(selectedNumbers).sort((a, b) => a - b);
 
       if (sorted.length === 0) {
@@ -1907,9 +1711,9 @@
         return;
       }
 
-      if (!name || !phone) {
+      if (!name) {
         checkoutFeedback.classList.add('error');
-        checkoutFeedback.textContent = 'Preencha seu nome e telefone para continuar.';
+        checkoutFeedback.textContent = 'Preencha seu nome para continuar.';
         return;
       }
 
@@ -1919,7 +1723,6 @@
       const message =
         `Olá Isaac! Quero participar da *Rifa de Natal — Navalhas Barber Shop*.\n\n` +
         `👤 *Nome:* ${name}\n` +
-        `📱 *Telefone:* ${phone}\n` +
         `🎟️ *Números escolhidos:* ${formattedNums}\n` +
         `💰 *Valor total (R$ 15,00/ponto):* ${totalValue}\n\n` +
         `Vou combinar o pagamento agora!`;
@@ -1949,7 +1752,6 @@
         admLoginBox.style.display = 'none';
         admDashboard.style.display = 'block';
         admLoginFeedback.textContent = '';
-        updateAdmEntryModeUI();
 
         const currentCover = raffleState.coverImage || DEFAULT_COVER_IMAGE;
         admCoverPreview.src = currentCover;
@@ -1958,7 +1760,6 @@
         if (raffleState.winner) {
           winnerNumberSelect.value = String(raffleState.winner.number || 1);
           winnerNameInput.value = raffleState.winner.name || '';
-          winnerPhoneInput.value = raffleState.winner.phone || '';
         }
 
         populateAdmNumberSelect(false);
@@ -1974,49 +1775,6 @@
       if (e.key === 'Enter') {
         btnLoginAdm.click();
       }
-    });
-
-    btnParseWhatsappMsg.addEventListener('click', () => {
-      admPasteFeedback.className = 'feedback-msg';
-      const parsed = parseWhatsappReservationMessage(admWhatsappPasteInput.value);
-
-      if (!parsed.name && !parsed.phone && parsed.numbers.length === 0) {
-        admPasteFeedback.classList.add('error');
-        admPasteFeedback.textContent = 'Não foi possível identificar nome, telefone ou número na mensagem colada.';
-        return;
-      }
-
-      if (parsed.numbers.length > 0) {
-        const targetNum = String(parsed.numbers[0]);
-        const existsInSelect = Array.from(admNumberSelect.options).some((o) => o.value === targetNum);
-        if (!existsInSelect) {
-          admFilterMode = 'all';
-          filterAllNumbersBtn.classList.add('active');
-          filterFreeNumbersBtn.classList.remove('active');
-          populateAdmNumberSelect(false);
-        }
-        admNumberSelect.value = targetNum;
-      }
-
-      if (parsed.name) {
-        admBuyerName.value = parsed.name;
-      }
-      if (parsed.phone) {
-        admBuyerPhone.value = parsed.phone;
-      }
-
-      admPasteFeedback.classList.add('success');
-      const extraNums =
-        parsed.numbers.length > 1
-          ? ` (Outros números na mensagem: ${parsed.numbers.slice(1).map(padNum).join(', ')})`
-          : '';
-      admPasteFeedback.textContent = `Campos preenchidos! Confira a Situação e toque em "Salvar Alteração".${extraNums}`;
-    });
-
-    btnClearWhatsappPaste.addEventListener('click', () => {
-      admWhatsappPasteInput.value = '';
-      admPasteFeedback.className = 'feedback-msg';
-      admPasteFeedback.textContent = '';
     });
 
     admCoverFileInput.addEventListener('change', async (e) => {
@@ -2111,13 +1869,11 @@
 
       const status = admStatusSelect.value;
       const buyerName = admBuyerName.value.trim();
-      const buyerPhone = admBuyerPhone.value.trim();
 
       const updatedTaken = { ...raffleState.taken };
       if (status === 'taken') {
         updatedTaken[numKey] = {
           name: buyerName || 'Reservado pelo ADM',
-          phone: buyerPhone || '',
           updatedAt: new Date().toISOString()
         };
       } else {
@@ -2151,7 +1907,6 @@
       } else {
         updatedTaken[numKey] = {
           name: admBuyerName.value.trim() || 'Reservado pelo ADM',
-          phone: admBuyerPhone.value.trim() || '',
           updatedAt: new Date().toISOString()
         };
         admStatusSelect.value = 'taken';
@@ -2173,12 +1928,11 @@
     btnSaveWinner.addEventListener('click', async () => {
       const num = Number(winnerNumberSelect.value || 1);
       const wName = winnerNameInput.value.trim();
-      const wPhone = winnerPhoneInput.value.trim();
 
       admWinnerFeedback.className = 'feedback-msg';
       if (!wName) {
         admWinnerFeedback.classList.add('error');
-        admWinnerFeedback.textContent = 'Informe o nome do ganhador antes de salvar.';
+        admWinnerFeedback.textContent = 'Informe o nome da pessoa ganhadora antes de salvar.';
         return;
       }
 
@@ -2186,8 +1940,7 @@
         taken: raffleState.taken,
         winner: {
           number: num,
-          name: wName,
-          phone: wPhone
+          name: wName
         },
         coverImage: raffleState.coverImage
       });
@@ -2200,7 +1953,6 @@
 
     btnClearWinner.addEventListener('click', async () => {
       winnerNameInput.value = '';
-      winnerPhoneInput.value = '';
       admWinnerFeedback.className = 'feedback-msg';
 
       const ok = await persistRaffleState({
