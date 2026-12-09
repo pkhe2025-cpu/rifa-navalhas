@@ -12,28 +12,30 @@
   />
   <style>
     :root {
-      --bg-obsidian: #070709;
-      --bg-charcoal: #101014;
-      --bg-card: #15151b;
-      --bg-card-elevated: #1c1c24;
+      --bg-obsidian: #08070a;
+      --bg-charcoal: #121016;
+      --bg-card: #17151d;
+      --bg-card-elevated: #1f1c27;
       --gold-primary: #d4af37;
-      --gold-bright: #f3d26a;
+      --gold-bright: #f5d66b;
       --gold-muted: #8c6d1f;
-      --text-primary: #f7f5ef;
-      --text-secondary: #b9b4a6;
-      --text-muted: #7c786e;
+      --christmas-red: #e11d48;
+      --christmas-green: #16a34a;
+      --text-primary: #f9f7f2;
+      --text-secondary: #c5bfb0;
+      --text-muted: #858075;
       --taken-bg: #0b0b0e;
       --taken-border: #22222b;
       --taken-text: #4c4a54;
-      --selected-bg: rgba(212, 175, 55, 0.22);
+      --selected-bg: rgba(212, 175, 55, 0.24);
       --danger: #e11d48;
       --success: #16a34a;
       --whatsapp: #25d366;
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.14);
-      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.55);
+      --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.16);
+      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.58);
     }
 
     * {
@@ -49,19 +51,190 @@
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), transparent 48%),
+        radial-gradient(circle at 20% 0%, rgba(225, 29, 72, 0.14), transparent 42%),
+        radial-gradient(circle at 80% 0%, rgba(22, 163, 74, 0.12), transparent 42%),
+        radial-gradient(circle at 50% 8%, rgba(212, 175, 55, 0.16), transparent 52%),
         linear-gradient(180deg, var(--bg-obsidian) 0%, var(--bg-charcoal) 55%, var(--bg-obsidian) 100%);
       color: var(--text-primary);
       min-height: 100vh;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Varal de luzes natalinas no topo */
+    .christmas-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 34px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 45;
+      padding: 0 6px;
+    }
+
+    .christmas-lights::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(245, 214, 107, 0.35);
+    }
+
+    .bulb {
+      position: relative;
+      width: 10px;
+      height: 15px;
+      border-radius: 50%;
+      margin-top: 5px;
+      animation: bulbGlow 1.8s infinite alternate ease-in-out;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 2px;
+      width: 6px;
+      height: 4px;
+      background: #27272a;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .bulb.red {
+      background: #ff3b5c;
+      box-shadow: 0 0 12px #ff3b5c;
+      animation-delay: 0s;
+    }
+
+    .bulb.gold {
+      background: #ffd15c;
+      box-shadow: 0 0 12px #ffd15c;
+      animation-delay: 0.35s;
+    }
+
+    .bulb.green {
+      background: #22e584;
+      box-shadow: 0 0 12px #22e584;
+      animation-delay: 0.7s;
+    }
+
+    .bulb.ice {
+      background: #bae6fd;
+      box-shadow: 0 0 12px #bae6fd;
+      animation-delay: 1.05s;
+    }
+
+    @keyframes bulbGlow {
+      0% {
+        opacity: 0.45;
+        transform: scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.12);
+      }
+    }
+
+    /* Neve e bolinhas caindo */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      overflow: hidden;
+    }
+
+    .snow-flake {
+      position: absolute;
+      top: -24px;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 0 8px rgba(245, 214, 107, 0.45);
+      animation: snowFall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes snowFall {
+      0% {
+        transform: translate3d(0, -24px, 0) rotate(0deg);
+        opacity: 0.95;
+      }
+      50% {
+        transform: translate3d(18px, 50vh, 0) rotate(180deg);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(-14px, 106vh, 0) rotate(360deg);
+        opacity: 0.25;
+      }
+    }
+
+    /* Papai Noel no trenó voando pelo site */
+    .sleigh-track {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      width: 100%;
+      height: 54px;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .sleigh-flyer {
+      position: absolute;
+      left: -220px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(23, 21, 29, 0.88);
+      border: 1px solid rgba(245, 214, 107, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      animation: santaFlight 16s linear infinite;
+    }
+
+    .sleigh-flyer .sleigh-tag {
+      font-size: 11px;
+      color: #fef08a;
+    }
+
+    @keyframes santaFlight {
+      0% {
+        transform: translate3d(-220px, 6px, 0);
+      }
+      25% {
+        transform: translate3d(28vw, -4px, 0);
+      }
+      50% {
+        transform: translate3d(56vw, 8px, 0);
+      }
+      75% {
+        transform: translate3d(84vw, -3px, 0);
+      }
+      100% {
+        transform: translate3d(115vw, 5px, 0);
+      }
     }
 
     .container {
       width: 100%;
       max-width: 960px;
       margin: 0 auto;
-      padding: 18px 16px 64px;
+      padding: 36px 16px 68px;
+      position: relative;
+      z-index: 10;
     }
 
     .topbar {
@@ -70,12 +243,12 @@
       justify-content: space-between;
       gap: 12px;
       padding: 14px 16px;
-      background: rgba(21, 21, 27, 0.92);
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(23, 21, 29, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.34);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
       position: sticky;
-      top: 10px;
+      top: 28px;
       z-index: 30;
       backdrop-filter: blur(10px);
     }
@@ -91,7 +264,7 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #2a2109, #121217);
+      background: linear-gradient(135deg, #3b0d18, #141218);
       border: 1.5px solid var(--gold-primary);
       display: grid;
       place-items: center;
@@ -99,7 +272,7 @@
       font-weight: 800;
       font-size: 18px;
       flex-shrink: 0;
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
     }
 
     .brand-info h1 {
@@ -130,9 +303,9 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(22, 163, 74, 0.14);
+      background: rgba(22, 163, 74, 0.16);
       color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
+      border: 1px solid rgba(34, 197, 94, 0.38);
     }
 
     .sync-pill.offline {
@@ -142,7 +315,7 @@
     }
 
     .btn-adm-toggle {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.08));
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
       border: 1px solid var(--gold-primary);
       color: var(--gold-bright);
       padding: 10px 14px;
@@ -164,11 +337,42 @@
 
     .card {
       background: var(--bg-card);
-      border: 1px solid rgba(212, 175, 55, 0.24);
+      border: 1px solid rgba(212, 175, 55, 0.28);
       border-radius: var(--radius-lg);
       padding: 20px;
       margin-top: 18px;
       box-shadow: var(--shadow-card);
+    }
+
+    .festive-banner {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.18), rgba(212, 175, 55, 0.16), rgba(22, 163, 74, 0.18));
+      border: 1px solid rgba(245, 214, 107, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #fef9c3;
+    }
+
+    .btn-fx-toggle {
+      background: rgba(13, 13, 17, 0.75);
+      border: 1px solid rgba(245, 214, 107, 0.45);
+      color: var(--gold-bright);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-fx-toggle:hover {
+      border-color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.18);
     }
 
     .section-title {
@@ -194,7 +398,7 @@
 
     .stat-box {
       background: var(--bg-card-elevated);
-      border: 1px solid rgba(212, 175, 55, 0.18);
+      border: 1px solid rgba(212, 175, 55, 0.22);
       border-radius: var(--radius-md);
       padding: 12px;
       text-align: center;
@@ -234,12 +438,34 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.28);
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.3);
       transition: transform 0.15s ease, filter 0.2s ease;
     }
 
     .btn-primary-red:hover {
       filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-barbershop-gold {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(22, 163, 74, 0.16));
+      border: 1px solid rgba(245, 214, 107, 0.55);
+      color: var(--gold-bright);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-barbershop-gold:hover {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.32), rgba(22, 163, 74, 0.24));
       transform: translateY(-1px);
     }
 
@@ -267,7 +493,7 @@
     .prize-frame {
       border-radius: var(--radius-md);
       overflow: hidden;
-      border: 1.5px solid rgba(212, 175, 55, 0.42);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
       background: #0d0d11;
       box-shadow: var(--shadow-gold);
     }
@@ -326,7 +552,7 @@
       margin-top: 18px;
       padding: 18px 20px;
       border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.06));
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(22, 163, 74, 0.12));
       border: 1.5px solid var(--gold-bright);
       box-shadow: var(--shadow-gold);
       display: none;
@@ -419,15 +645,15 @@
 
     .num-btn:hover:not(:disabled) {
       border-color: var(--gold-bright);
-      background: rgba(212, 175, 55, 0.14);
+      background: rgba(212, 175, 55, 0.16);
       transform: translateY(-1px);
     }
 
     .num-btn.selected {
-      background: linear-gradient(145deg, rgba(243, 210, 106, 0.28), rgba(212, 175, 55, 0.14));
+      background: linear-gradient(145deg, rgba(243, 210, 106, 0.3), rgba(225, 29, 72, 0.18));
       border: 2px solid var(--gold-bright);
       color: var(--gold-bright);
-      box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.28);
     }
 
     .num-btn.taken,
@@ -705,6 +931,12 @@
       color: var(--text-secondary);
     }
 
+    .fx-paused .christmas-lights,
+    .fx-paused .snow-layer,
+    .fx-paused .sleigh-track {
+      display: none;
+    }
+
     @media (max-width: 640px) {
       .form-grid {
         grid-template-columns: 1fr;
@@ -725,10 +957,40 @@
   </style>
 </head>
 <body>
+  <!-- Luzes natalinas animadas no topo -->
+  <div class="christmas-lights" aria-hidden="true">
+    <span class="bulb red"></span>
+    <span class="bulb gold"></span>
+    <span class="bulb green"></span>
+    <span class="bulb ice"></span>
+    <span class="bulb red"></span>
+    <span class="bulb gold"></span>
+    <span class="bulb green"></span>
+    <span class="bulb ice"></span>
+    <span class="bulb red"></span>
+    <span class="bulb gold"></span>
+    <span class="bulb green"></span>
+    <span class="bulb ice"></span>
+    <span class="bulb red"></span>
+    <span class="bulb gold"></span>
+    <span class="bulb green"></span>
+  </div>
+
+  <!-- Neve e bolinhas brilhantes caindo -->
+  <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
+
+  <!-- Papai Noel no trenó voando pelo site -->
+  <div class="sleigh-track" aria-hidden="true">
+    <div class="sleigh-flyer">
+      <span>🦌🛷🎅</span>
+      <span class="sleigh-tag">Feliz Natal • Navalhas Barber Shop</span>
+    </div>
+  </div>
+
   <div class="container">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge">✂</div>
+        <div class="brand-badge">🎄</div>
         <div class="brand-info">
           <h1>NAVALHAS BARBER SHOP</h1>
           <p>
@@ -742,6 +1004,11 @@
         <span id="admBtnLabel">ADM</span>
       </button>
     </header>
+
+    <div class="festive-banner">
+      <span>✨ Especial de Natal • Concorra a prêmios exclusivos e agende seu estilo!</span>
+      <button type="button" id="btnToggleFx" class="btn-fx-toggle">❄️ Pausar/Ativar Neve</button>
+    </div>
 
     <section class="card">
       <div class="stats-row">
@@ -763,6 +1030,14 @@
         <button type="button" id="btnJumpToBoard" class="btn-primary-red">
           🎯 Escolher Meu Número Agora
         </button>
+        <a
+          class="btn-barbershop-gold"
+          href="https://navalhas-golden-chair-booking.lovable.app"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ✂️ Conhecer o Site da Barbearia &amp; Fazer Reserva
+        </a>
         <a
           class="btn-whatsapp-outline"
           href="https://wa.me/5511910249213?text=Ol%C3%A1%20Isaac%2C%20quero%20participar%20da%20Rifa%20de%20Natal%20da%20Navalhas%20Barber%20Shop!"
@@ -1060,6 +1335,8 @@
     let isAdmAuthenticated = false;
     let admFilterMode = 'all';
 
+    const snowLayer = document.getElementById('snowLayer');
+    const btnToggleFx = document.getElementById('btnToggleFx');
     const syncStatusBadge = document.getElementById('syncStatusBadge');
     const statAvailable = document.getElementById('statAvailable');
     const statTaken = document.getElementById('statTaken');
@@ -1113,6 +1390,35 @@
     const btnClearWinner = document.getElementById('btnClearWinner');
     const admWinnerFeedback = document.getElementById('admWinnerFeedback');
     const occupiedListContainer = document.getElementById('occupiedListContainer');
+
+    // Cria flocos de neve / bolinhas leves caindo
+    function initSnowfall() {
+      const glyphs = ['❄', '•', '✦', '❅'];
+      const count = 26;
+      snowLayer.innerHTML = '';
+
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snow-flake';
+        flake.textContent = glyphs[i % glyphs.length];
+        const left = (i * 3.85) % 100;
+        const size = 11 + (i % 4) * 4;
+        const duration = 8 + (i % 7) * 2.1;
+        const delay = -((i * 1.3) % 10);
+
+        flake.style.left = `${left}%`;
+        flake.style.fontSize = `${size}px`;
+        flake.style.animationDuration = `${duration}s`;
+        flake.style.animationDelay = `${delay}s`;
+        snowLayer.appendChild(flake);
+      }
+    }
+
+    initSnowfall();
+
+    btnToggleFx.addEventListener('click', () => {
+      document.body.classList.toggle('fx-paused');
+    });
 
     coverPrizeImg.addEventListener('error', () => {
       coverPrizeImg.style.display = 'none';
