@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -12,7 +11,6 @@
     rel="stylesheet"
   />
   <style>
-    /* Design tokens: obsidian/charcoal surfaces with metallic gold accents */
     :root {
       --bg-obsidian: #070709;
       --bg-charcoal: #101014;
@@ -66,7 +64,6 @@
       padding: 18px 16px 64px;
     }
 
-    /* Sticky header bar */
     .topbar {
       display: flex;
       align-items: center;
@@ -165,7 +162,6 @@
       color: #09090b;
     }
 
-    /* Section cards */
     .card {
       background: var(--bg-card);
       border: 1px solid rgba(212, 175, 55, 0.24);
@@ -189,7 +185,6 @@
       margin-bottom: 16px;
     }
 
-    /* Stats and CTA actions */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -269,7 +264,6 @@
       background: rgba(37, 211, 102, 0.2);
     }
 
-    /* Prize cover showcase */
     .prize-frame {
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -328,7 +322,6 @@
       text-align: center;
     }
 
-    /* Official winner banner */
     .winner-banner {
       margin-top: 18px;
       padding: 18px 20px;
@@ -364,7 +357,6 @@
       color: var(--text-secondary);
     }
 
-    /* Legend and 1..100 numbers grid */
     .legend {
       display: flex;
       flex-wrap: wrap;
@@ -438,7 +430,6 @@
       box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
     }
 
-    /* Darkened state for already chosen / occupied numbers */
     .num-btn.taken,
     .num-btn:disabled {
       background: var(--taken-bg);
@@ -458,7 +449,6 @@
       margin-top: 1px;
     }
 
-    /* Customer reservation form */
     .selection-summary {
       background: var(--bg-card-elevated);
       border: 1px solid rgba(212, 175, 55, 0.25);
@@ -540,7 +530,6 @@
     input[type="file"] {
       padding: 10px;
       font-size: 13px;
-      color: var(--text-secondary);
     }
 
     input:focus,
@@ -586,7 +575,6 @@
       color: #86efac;
     }
 
-    /* ADM panel */
     .adm-panel {
       display: none;
       border: 1.5px solid var(--gold-primary);
@@ -670,24 +658,22 @@
     }
 
     .cover-preview-box {
-      background: var(--bg-card-elevated);
-      border: 1px solid rgba(212, 175, 55, 0.24);
+      margin: 10px 0 12px;
       border-radius: var(--radius-md);
-      padding: 12px;
-      margin-bottom: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: #0d0d11;
+      max-height: 220px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .cover-preview-box img {
-      width: 96px;
-      height: 68px;
+      width: 100%;
+      max-height: 220px;
       object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      background: #0b0b0e;
+      display: block;
     }
 
     .occupied-list {
@@ -719,13 +705,6 @@
       color: var(--text-secondary);
     }
 
-    .footer-note {
-      margin-top: 28px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
     @media (max-width: 640px) {
       .form-grid {
         grid-template-columns: 1fr;
@@ -747,7 +726,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- 1. Top Header Bar -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-badge">✂</div>
@@ -765,7 +743,6 @@
       </button>
     </header>
 
-    <!-- 2. Stats Row + Primary Red CTA + WhatsApp CTA -->
     <section class="card">
       <div class="stats-row">
         <div class="stat-box">
@@ -797,14 +774,12 @@
       </div>
     </section>
 
-    <!-- 3. Official Winner Banner -->
     <section id="winnerBanner" class="winner-banner" aria-live="polite">
       <div class="winner-kicker">🏆 Resultado Oficial da Rifa de Natal</div>
       <h3 id="winnerHeading">Ganhador definido</h3>
       <p id="winnerDetails"></p>
     </section>
 
-    <!-- 4. Cover / Prize Showcase Section -->
     <section class="card">
       <h2 class="section-title">Prêmios da Rifa de Natal</h2>
       <p class="section-subtitle">
@@ -812,8 +787,972 @@
       </p>
       <div class="prize-frame">
         <img
-          id="coverPhotoImg"
+          id="coverPrizeImg"
           src="1000604535.jpg"
           alt="Prêmios da Rifa de Natal Navalhas Barber Shop"
         />
-        <div id="prize
+        <div id="prizeFallback" class="prize-fallback" style="display: none;">
+          <span class="tag">Prêmios Oficiais • Rifa de Natal</span>
+          <h3>Navalhas Barber Shop</h3>
+          <p>
+            1 Pack de Cerveja Heineken Long Neck + 1 Combo de Whisky + Corte Grátis no mês de janeiro.
+          </p>
+        </div>
+      </div>
+      <p class="prize-caption">
+        Prêmios oficiais da Rifa de Natal • Navalhas Barber Shop — Penha, São Paulo.
+      </p>
+    </section>
+
+    <section id="admPanel" class="card adm-panel" aria-live="polite">
+      <div class="adm-header">
+        <div>
+          <span style="font-size:11px;font-weight:800;letter-spacing:0.07em;color:var(--gold-bright);text-transform:uppercase;">
+            Painel Administrativo • Navalhas Barber Shop
+          </span>
+          <h2 class="section-title" style="margin-top:2px;">Área do ADM — Isaac</h2>
+        </div>
+        <button type="button" id="btnCloseAdm" class="btn-secondary">Fechar ADM</button>
+      </div>
+
+      <div id="admLoginBox">
+        <p class="section-subtitle">
+          Acesso restrito ao administrador para gerenciar os números, compradores, foto da capa e ganhador da rifa.
+        </p>
+        <div class="field">
+          <label for="admPasswordInput">Senha do ADM</label>
+          <input
+            type="password"
+            id="admPasswordInput"
+            placeholder="Digite a senha do ADM"
+            autocomplete="current-password"
+          />
+        </div>
+        <button type="button" id="btnLoginAdm" class="btn-gold">Entrar no ADM</button>
+        <div id="admLoginFeedback" class="feedback-msg"></div>
+      </div>
+
+      <div id="admDashboard" style="display: none;">
+        <h3 style="font-size:16px;color:var(--gold-bright);margin-bottom:8px;">
+          Alterar Foto da Capa da Rifa
+        </h3>
+        <p class="section-subtitle">
+          Envie uma foto da galeria do aparelho ou cole o link direto da imagem para atualizar a capa da rifa para todos.
+        </p>
+
+        <div class="field">
+          <label for="admCoverFileInput">Escolher foto do aparelho</label>
+          <input type="file" id="admCoverFileInput" accept="image/*" />
+        </div>
+
+        <div class="field">
+          <label for="admCoverUrlInput">Ou colar URL / link da imagem</label>
+          <input
+            type="text"
+            id="admCoverUrlInput"
+            placeholder="https://... ou 1000604535.jpg"
+          />
+        </div>
+
+        <div class="cover-preview-box">
+          <img id="admCoverPreview" src="1000604535.jpg" alt="Prévia da capa da rifa" />
+        </div>
+
+        <div class="adm-actions-row">
+          <button type="button" id="btnSaveCover" class="btn-gold">Salvar Foto da Capa</button>
+          <button type="button" id="btnResetCover" class="btn-secondary">Restaurar Capa Padrão</button>
+        </div>
+        <div id="admCoverFeedback" class="feedback-msg"></div>
+
+        <div class="adm-divider"></div>
+
+        <h3 style="font-size:16px;color:var(--gold-bright);margin-bottom:8px;">
+          Marcar ou Liberar Número (1 a 100)
+        </h3>
+        <p class="section-subtitle">
+          Os números já ocupados continuam visíveis na lista com o nome do comprador para facilitar a consulta e edição.
+        </p>
+
+        <div class="adm-filter-bar">
+          <button type="button" id="filterAllNumbers" class="filter-pill active">
+            Todos os números (01–100)
+          </button>
+          <button type="button" id="filterFreeNumbers" class="filter-pill">
+            Apenas disponíveis
+          </button>
+        </div>
+
+        <div class="field">
+          <label for="admNumberSelect">Número (1 a 100)</label>
+          <select id="admNumberSelect"></select>
+        </div>
+
+        <div class="field">
+          <label for="admStatusSelect">Situação</label>
+          <select id="admStatusSelect">
+            <option value="taken">Comprado / Ocupado</option>
+            <option value="available">Disponível / Livre</option>
+          </select>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="admBuyerName">Nome do comprador</label>
+            <input type="text" id="admBuyerName" placeholder="Ex.: Carlos Silva" />
+          </div>
+          <div class="field">
+            <label for="admBuyerPhone">Telefone do comprador</label>
+            <input type="tel" id="admBuyerPhone" placeholder="Ex.: 11999998888" />
+          </div>
+        </div>
+
+        <div class="adm-actions-row">
+          <button type="button" id="btnSaveAdmNumber" class="btn-gold">Salvar Alteração</button>
+          <button type="button" id="btnToggleAdmNumber" class="btn-secondary">
+            Alternar Comprado / Livre
+          </button>
+        </div>
+        <div id="admNumberFeedback" class="feedback-msg"></div>
+
+        <div class="adm-divider"></div>
+
+        <h3 style="font-size:16px;color:var(--gold-bright);margin-bottom:8px;">
+          Registrar Ganhador da Rifa
+        </h3>
+        <p class="section-subtitle">
+          Preencha o número sorteado, o nome do ganhador e o telefone para exibir no topo do site.
+        </p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="winnerNumberSelect">Número ganhador</label>
+            <select id="winnerNumberSelect"></select>
+          </div>
+          <div class="field">
+            <label for="winnerPhoneInput">Telefone do ganhador</label>
+            <input type="tel" id="winnerPhoneInput" placeholder="Ex.: 11988887777" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="winnerNameInput">Nome do ganhador</label>
+          <input type="text" id="winnerNameInput" placeholder="Nome completo do ganhador" />
+        </div>
+
+        <div class="adm-actions-row">
+          <button type="button" id="btnSaveWinner" class="btn-gold">Salvar Ganhador</button>
+          <button type="button" id="btnClearWinner" class="btn-secondary">Limpar Ganhador</button>
+        </div>
+        <div id="admWinnerFeedback" class="feedback-msg"></div>
+
+        <div class="adm-divider"></div>
+
+        <h3 style="font-size:16px;color:var(--gold-bright);">
+          Números Ocupados / Comprados
+        </h3>
+        <div id="occupiedListContainer" class="occupied-list"></div>
+      </div>
+    </section>
+
+    <section id="boardSection" class="card">
+      <h2 class="section-title">Escolha Seu Número (01 a 100)</h2>
+      <p class="section-subtitle">
+        Números escuros já foram escolhidos por outros clientes. Toque nos números disponíveis para selecionar.
+      </p>
+
+      <div class="legend">
+        <span class="legend-item"><span class="swatch available"></span> Disponível</span>
+        <span class="legend-item"><span class="swatch selected"></span> Selecionado por você</span>
+        <span class="legend-item"><span class="swatch taken"></span> Já escolhido / Ocupado</span>
+      </div>
+
+      <div id="numbersGrid" class="numbers-grid" role="grid" aria-label="Números da rifa de 1 a 100"></div>
+    </section>
+
+    <section id="checkoutSection" class="card">
+      <h2 class="section-title">Finalizar Reserva no WhatsApp</h2>
+      <p class="section-subtitle">
+        Preencha seu nome e telefone para enviar sua escolha diretamente para o WhatsApp do Isaac (<strong>+55 11 91024-9213</strong>) e combinar o pagamento de <strong>R$ 15,00</strong> por ponto.
+      </p>
+
+      <div class="selection-summary">
+        <div class="top-line">
+          <span style="font-size:13px;color:var(--text-secondary);">
+            Números selecionados: <strong id="selectedCountText" style="color:#fff;">0</strong>
+          </span>
+          <span class="total-price" id="totalAmountText">Total: R$ 0,00</span>
+        </div>
+        <div id="selectedChipsContainer" class="selected-chips">
+          <span style="font-size:12px;color:var(--text-muted);">Nenhum número selecionado ainda.</span>
+        </div>
+      </div>
+
+      <form id="reservationForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="customerName">Seu nome completo</label>
+            <input
+              type="text"
+              id="customerName"
+              name="customerName"
+              placeholder="Digite seu nome"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="customerPhone">Seu telefone (WhatsApp)</label>
+            <input
+              type="tel"
+              id="customerPhone"
+              name="customerPhone"
+              placeholder="Ex.: (11) 99999-9999"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-whatsapp-submit">
+          <span>📲</span>
+          <span>Finalizar e Falar com Isaac no WhatsApp</span>
+        </button>
+        <div id="checkoutFeedback" class="feedback-msg"></div>
+      </form>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    const UNIT_PRICE = 15;
+    const ADM_PASSCODE = '101010';
+    const WHATSAPP_NUMBER = '5511910249213';
+    const DEFAULT_COVER_IMAGE = '1000604535.jpg';
+    const LOCAL_STORAGE_KEY = 'rifa_navalhas_natal_v1';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyCZToLXhQ12maL6Rvs4vX4I34yXeIjl_kw',
+      authDomain: 'rifa-navalhas.firebaseapp.com',
+      projectId: 'rifa-navalhas',
+      storageBucket: 'rifa-navalhas.firebasestorage.app',
+      messagingSenderId: '595185316811',
+      appId: '1:595185316811:web:e1698941466d6e9ebb3c4e',
+      measurementId: 'G-WV7B2VYSZQ'
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const raffleDocRef = doc(db, 'rifa_natal', 'estado_principal');
+
+    let raffleState = {
+      taken: {},
+      winner: null,
+      coverImage: DEFAULT_COVER_IMAGE
+    };
+
+    let pendingCoverData = null;
+    let selectedNumbers = new Set();
+    let isAdmAuthenticated = false;
+    let admFilterMode = 'all';
+
+    const syncStatusBadge = document.getElementById('syncStatusBadge');
+    const statAvailable = document.getElementById('statAvailable');
+    const statTaken = document.getElementById('statTaken');
+    const coverPrizeImg = document.getElementById('coverPrizeImg');
+    const prizeFallback = document.getElementById('prizeFallback');
+    const numbersGrid = document.getElementById('numbersGrid');
+    const selectedCountText = document.getElementById('selectedCountText');
+    const totalAmountText = document.getElementById('totalAmountText');
+    const selectedChipsContainer = document.getElementById('selectedChipsContainer');
+    const reservationForm = document.getElementById('reservationForm');
+    const customerNameInput = document.getElementById('customerName');
+    const customerPhoneInput = document.getElementById('customerPhone');
+    const checkoutFeedback = document.getElementById('checkoutFeedback');
+    const btnJumpToBoard = document.getElementById('btnJumpToBoard');
+
+    const winnerBanner = document.getElementById('winnerBanner');
+    const winnerHeading = document.getElementById('winnerHeading');
+    const winnerDetails = document.getElementById('winnerDetails');
+
+    const admPanel = document.getElementById('admPanel');
+    const btnOpenAdm = document.getElementById('btnOpenAdm');
+    const btnCloseAdm = document.getElementById('btnCloseAdm');
+    const admBtnLabel = document.getElementById('admBtnLabel');
+    const admLoginBox = document.getElementById('admLoginBox');
+    const admDashboard = document.getElementById('admDashboard');
+    const admPasswordInput = document.getElementById('admPasswordInput');
+    const btnLoginAdm = document.getElementById('btnLoginAdm');
+    const admLoginFeedback = document.getElementById('admLoginFeedback');
+
+    const admCoverFileInput = document.getElementById('admCoverFileInput');
+    const admCoverUrlInput = document.getElementById('admCoverUrlInput');
+    const admCoverPreview = document.getElementById('admCoverPreview');
+    const btnSaveCover = document.getElementById('btnSaveCover');
+    const btnResetCover = document.getElementById('btnResetCover');
+    const admCoverFeedback = document.getElementById('admCoverFeedback');
+
+    const filterAllNumbersBtn = document.getElementById('filterAllNumbers');
+    const filterFreeNumbersBtn = document.getElementById('filterFreeNumbers');
+    const admNumberSelect = document.getElementById('admNumberSelect');
+    const admStatusSelect = document.getElementById('admStatusSelect');
+    const admBuyerName = document.getElementById('admBuyerName');
+    const admBuyerPhone = document.getElementById('admBuyerPhone');
+    const btnSaveAdmNumber = document.getElementById('btnSaveAdmNumber');
+    const btnToggleAdmNumber = document.getElementById('btnToggleAdmNumber');
+    const admNumberFeedback = document.getElementById('admNumberFeedback');
+
+    const winnerNumberSelect = document.getElementById('winnerNumberSelect');
+    const winnerNameInput = document.getElementById('winnerNameInput');
+    const winnerPhoneInput = document.getElementById('winnerPhoneInput');
+    const btnSaveWinner = document.getElementById('btnSaveWinner');
+    const btnClearWinner = document.getElementById('btnClearWinner');
+    const admWinnerFeedback = document.getElementById('admWinnerFeedback');
+    const occupiedListContainer = document.getElementById('occupiedListContainer');
+
+    coverPrizeImg.addEventListener('error', () => {
+      coverPrizeImg.style.display = 'none';
+      prizeFallback.style.display = 'block';
+    });
+
+    coverPrizeImg.addEventListener('load', () => {
+      prizeFallback.style.display = 'none';
+      coverPrizeImg.style.display = 'block';
+    });
+
+    function padNum(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+    }
+
+    function saveLocalBackup(state) {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadLocalBackup() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return {
+          taken: parsed.taken && typeof parsed.taken === 'object' ? parsed.taken : {},
+          winner: parsed.winner || null,
+          coverImage: parsed.coverImage || DEFAULT_COVER_IMAGE
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function persistRaffleState(nextState) {
+      const cleanState = {
+        taken: nextState.taken || {},
+        winner: nextState.winner || null,
+        coverImage: nextState.coverImage || DEFAULT_COVER_IMAGE,
+        updatedAt: new Date().toISOString()
+      };
+      raffleState = {
+        taken: cleanState.taken,
+        winner: cleanState.winner,
+        coverImage: cleanState.coverImage
+      };
+      saveLocalBackup(raffleState);
+      renderAll();
+
+      try {
+        await setDoc(raffleDocRef, cleanState, { merge: false });
+        setSyncBadge(true, '☁️ Firestore Online');
+        return true;
+      } catch (err) {
+        console.error('Erro ao salvar no Firestore:', err);
+        setSyncBadge(false, '⚠️ Modo Local');
+        return false;
+      }
+    }
+
+    function setSyncBadge(online, text) {
+      syncStatusBadge.textContent = text;
+      syncStatusBadge.classList.toggle('offline', !online);
+    }
+
+    function renderCoverImage() {
+      const src = raffleState.coverImage || DEFAULT_COVER_IMAGE;
+      coverPrizeImg.style.display = 'block';
+      prizeFallback.style.display = 'none';
+      coverPrizeImg.src = src;
+
+      if (isAdmAuthenticated && !pendingCoverData) {
+        admCoverPreview.src = src;
+        if (!src.startsWith('data:image/')) {
+          admCoverUrlInput.value = src;
+        }
+      }
+    }
+
+    function compressImageFile(file, maxWidth = 1080, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function populateWinnerSelect() {
+      const currentVal = winnerNumberSelect.value;
+      winnerNumberSelect.innerHTML = '';
+      for (let i = 1; i <= 100; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        const buyer = raffleState.taken[String(i)];
+        opt.textContent = buyer
+          ? `Número ${padNum(i)} — ${buyer.name || 'Ocupado'}`
+          : `Número ${padNum(i)} — Livre`;
+        winnerNumberSelect.appendChild(opt);
+      }
+      if (currentVal) {
+        winnerNumberSelect.value = currentVal;
+      }
+    }
+
+    function populateAdmNumberSelect(preserveSelection = true) {
+      const previousSelected = preserveSelection ? admNumberSelect.value : '';
+      admNumberSelect.innerHTML = '';
+
+      let addedCount = 0;
+      for (let i = 1; i <= 100; i++) {
+        const key = String(i);
+        const info = raffleState.taken[key];
+        const isTaken = Boolean(info);
+
+        if (admFilterMode === 'free' && isTaken) {
+          continue;
+        }
+
+        const opt = document.createElement('option');
+        opt.value = key;
+        opt.textContent = isTaken
+          ? `Número ${padNum(i)} • OCUPADO (${info.name || 'Sem nome'})`
+          : `Número ${padNum(i)} • Livre`;
+        admNumberSelect.appendChild(opt);
+        addedCount++;
+      }
+
+      if (addedCount === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Nenhum número livre disponível no filtro';
+        admNumberSelect.appendChild(opt);
+        admBuyerName.value = '';
+        admBuyerPhone.value = '';
+        return;
+      }
+
+      if (previousSelected && Array.from(admNumberSelect.options).some((o) => o.value === previousSelected)) {
+        admNumberSelect.value = previousSelected;
+      }
+
+      syncAdmFormWithSelectedNumber();
+    }
+
+    function syncAdmFormWithSelectedNumber() {
+      const numKey = admNumberSelect.value;
+      if (!numKey) return;
+      const info = raffleState.taken[numKey];
+      if (info) {
+        admStatusSelect.value = 'taken';
+        admBuyerName.value = info.name || '';
+        admBuyerPhone.value = info.phone || '';
+      } else {
+        admStatusSelect.value = 'available';
+        admBuyerName.value = '';
+        admBuyerPhone.value = '';
+      }
+    }
+
+    function renderGrid() {
+      numbersGrid.innerHTML = '';
+      let takenCount = 0;
+
+      for (let i = 1; i <= 100; i++) {
+        const key = String(i);
+        const isTaken = Boolean(raffleState.taken[key]);
+        if (isTaken) {
+          takenCount++;
+          selectedNumbers.delete(i);
+        }
+
+        const isSelected = selectedNumbers.has(i);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'num-btn';
+        btn.setAttribute('aria-label', `Número ${padNum(i)} ${isTaken ? 'ocupado' : 'disponível'}`);
+
+        if (isTaken) {
+          btn.disabled = true;
+          btn.classList.add('taken');
+          btn.innerHTML = `<span>${padNum(i)}</span><span class="sub-tag">Ocupado</span>`;
+        } else {
+          if (isSelected) {
+            btn.classList.add('selected');
+          }
+          btn.innerHTML = `<span>${padNum(i)}</span>`;
+          btn.addEventListener('click', () => {
+            if (selectedNumbers.has(i)) {
+              selectedNumbers.delete(i);
+            } else {
+              selectedNumbers.add(i);
+            }
+            renderGrid();
+            renderSelectionSummary();
+          });
+        }
+
+        numbersGrid.appendChild(btn);
+      }
+
+      statTaken.textContent = String(takenCount);
+      statAvailable.textContent = String(100 - takenCount);
+    }
+
+    function renderSelectionSummary() {
+      const sorted = Array.from(selectedNumbers).sort((a, b) => a - b);
+      selectedCountText.textContent = String(sorted.length);
+      totalAmountText.textContent = `Total: ${formatBRL(sorted.length * UNIT_PRICE)}`;
+
+      if (sorted.length === 0) {
+        selectedChipsContainer.innerHTML =
+          '<span style="font-size:12px;color:var(--text-muted);">Nenhum número selecionado ainda.</span>';
+        return;
+      }
+
+      selectedChipsContainer.innerHTML = sorted
+        .map((num) => `<span class="chip">Nº ${padNum(num)}</span>`)
+        .join('');
+    }
+
+    function renderWinnerBanner() {
+      const w = raffleState.winner;
+      if (!w || !w.name) {
+        winnerBanner.classList.remove('active');
+        return;
+      }
+
+      winnerBanner.classList.add('active');
+      winnerHeading.textContent = `Número ${padNum(w.number)} — ${w.name}`;
+      winnerDetails.textContent = w.phone
+        ? `Contato registrado: ${w.phone} • Parabéns ao ganhador da Rifa de Natal da Navalhas Barber Shop!`
+        : 'Parabéns ao ganhador da Rifa de Natal da Navalhas Barber Shop!';
+    }
+
+    function renderOccupiedList() {
+      const keys = Object.keys(raffleState.taken)
+        .map((k) => Number(k))
+        .filter((n) => !Number.isNaN(n) && raffleState.taken[String(n)])
+        .sort((a, b) => a - b);
+
+      if (keys.length === 0) {
+        occupiedListContainer.innerHTML =
+          '<p style="font-size:13px;color:var(--text-muted);">Nenhum número marcado como ocupado até o momento.</p>';
+        return;
+      }
+
+      occupiedListContainer.innerHTML = '';
+      keys.forEach((num) => {
+        const info = raffleState.taken[String(num)];
+        const row = document.createElement('div');
+        row.className = 'occupied-item';
+
+        const textWrap = document.createElement('div');
+        textWrap.innerHTML = `
+          <strong>#${padNum(num)} — ${escapeHtml(info.name || 'Comprador não informado')}</strong>
+          <span>${escapeHtml(info.phone || 'Sem telefone')}</span>
+        `;
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'btn-secondary';
+        editBtn.textContent = 'Editar';
+        editBtn.addEventListener('click', () => {
+          admFilterMode = 'all';
+          filterAllNumbersBtn.classList.add('active');
+          filterFreeNumbersBtn.classList.remove('active');
+          populateAdmNumberSelect(false);
+          admNumberSelect.value = String(num);
+          syncAdmFormWithSelectedNumber();
+          admNumberSelect.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        row.appendChild(textWrap);
+        row.appendChild(editBtn);
+        occupiedListContainer.appendChild(row);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      renderCoverImage();
+      renderGrid();
+      renderSelectionSummary();
+      renderWinnerBanner();
+      if (isAdmAuthenticated) {
+        populateAdmNumberSelect(true);
+        populateWinnerSelect();
+        renderOccupiedList();
+      }
+    }
+
+    btnJumpToBoard.addEventListener('click', () => {
+      document.getElementById('boardSection').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    reservationForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      checkoutFeedback.className = 'feedback-msg';
+      checkoutFeedback.textContent = '';
+
+      const name = customerNameInput.value.trim();
+      const phone = customerPhoneInput.value.trim();
+      const sorted = Array.from(selectedNumbers).sort((a, b) => a - b);
+
+      if (sorted.length === 0) {
+        checkoutFeedback.classList.add('error');
+        checkoutFeedback.textContent = 'Selecione pelo menos um número na tabela antes de finalizar.';
+        document.getElementById('boardSection').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      if (!name || !phone) {
+        checkoutFeedback.classList.add('error');
+        checkoutFeedback.textContent = 'Preencha seu nome e telefone para continuar.';
+        return;
+      }
+
+      const formattedNums = sorted.map((n) => padNum(n)).join(', ');
+      const totalValue = formatBRL(sorted.length * UNIT_PRICE);
+
+      const message =
+        `Olá Isaac! Quero participar da *Rifa de Natal — Navalhas Barber Shop*.\n\n` +
+        `👤 *Nome:* ${name}\n` +
+        `📱 *Telefone:* ${phone}\n` +
+        `🎟️ *Números escolhidos:* ${formattedNums}\n` +
+        `💰 *Valor total (R$ 15,00/ponto):* ${totalValue}\n\n` +
+        `Vou combinar o pagamento agora!`;
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      checkoutFeedback.classList.add('success');
+      checkoutFeedback.textContent = 'Abrindo o WhatsApp para falar com o Isaac...';
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    btnOpenAdm.addEventListener('click', () => {
+      admPanel.classList.add('open');
+      admPanel.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    btnCloseAdm.addEventListener('click', () => {
+      admPanel.classList.remove('open');
+    });
+
+    btnLoginAdm.addEventListener('click', () => {
+      const entered = admPasswordInput.value.trim();
+      admLoginFeedback.className = 'feedback-msg';
+
+      if (entered === ADM_PASSCODE) {
+        isAdmAuthenticated = true;
+        admBtnLabel.textContent = 'ADM Aberto';
+        admLoginBox.style.display = 'none';
+        admDashboard.style.display = 'block';
+        admLoginFeedback.textContent = '';
+
+        const currentCover = raffleState.coverImage || DEFAULT_COVER_IMAGE;
+        admCoverPreview.src = currentCover;
+        admCoverUrlInput.value = currentCover.startsWith('data:image/') ? '' : currentCover;
+
+        if (raffleState.winner) {
+          winnerNumberSelect.value = String(raffleState.winner.number || 1);
+          winnerNameInput.value = raffleState.winner.name || '';
+          winnerPhoneInput.value = raffleState.winner.phone || '';
+        }
+
+        populateAdmNumberSelect(false);
+        populateWinnerSelect();
+        renderOccupiedList();
+      } else {
+        admLoginFeedback.classList.add('error');
+        admLoginFeedback.textContent = 'Senha incorreta. Tente novamente.';
+      }
+    });
+
+    admPasswordInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        btnLoginAdm.click();
+      }
+    });
+
+    admCoverFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      admCoverFeedback.className = 'feedback-msg';
+      if (!file) return;
+
+      try {
+        admCoverFeedback.textContent = 'Preparando foto da capa...';
+        const compressedBase64 = await compressImageFile(file);
+        pendingCoverData = compressedBase64;
+        admCoverUrlInput.value = '';
+        admCoverPreview.src = compressedBase64;
+        admCoverFeedback.classList.add('success');
+        admCoverFeedback.textContent = 'Foto carregada na prévia. Toque em "Salvar Foto da Capa" para publicar.';
+      } catch (err) {
+        pendingCoverData = null;
+        admCoverFeedback.classList.add('error');
+        admCoverFeedback.textContent = 'Não foi possível ler essa imagem. Tente outra foto ou informe um link.';
+      }
+    });
+
+    admCoverUrlInput.addEventListener('input', () => {
+      const typedUrl = admCoverUrlInput.value.trim();
+      if (typedUrl) {
+        pendingCoverData = null;
+        admCoverPreview.src = typedUrl;
+      }
+    });
+
+    btnSaveCover.addEventListener('click', async () => {
+      admCoverFeedback.className = 'feedback-msg';
+      const typedUrl = admCoverUrlInput.value.trim();
+      const nextCover = pendingCoverData || typedUrl;
+
+      if (!nextCover) {
+        admCoverFeedback.classList.add('error');
+        admCoverFeedback.textContent = 'Escolha uma foto do aparelho ou cole um link antes de salvar.';
+        return;
+      }
+
+      const ok = await persistRaffleState({
+        taken: raffleState.taken,
+        winner: raffleState.winner,
+        coverImage: nextCover
+      });
+
+      pendingCoverData = null;
+      admCoverFileInput.value = '';
+      admCoverFeedback.classList.add(ok ? 'success' : 'error');
+      admCoverFeedback.textContent = ok
+        ? 'Foto da capa da rifa atualizada com sucesso!'
+        : 'Capa salva localmente; verifique a conexão com o Firestore.';
+    });
+
+    btnResetCover.addEventListener('click', async () => {
+      pendingCoverData = null;
+      admCoverFileInput.value = '';
+      admCoverUrlInput.value = DEFAULT_COVER_IMAGE;
+      admCoverPreview.src = DEFAULT_COVER_IMAGE;
+      admCoverFeedback.className = 'feedback-msg';
+
+      const ok = await persistRaffleState({
+        taken: raffleState.taken,
+        winner: raffleState.winner,
+        coverImage: DEFAULT_COVER_IMAGE
+      });
+
+      admCoverFeedback.classList.add(ok ? 'success' : 'error');
+      admCoverFeedback.textContent = 'Foto da capa restaurada para o padrão.';
+    });
+
+    filterAllNumbersBtn.addEventListener('click', () => {
+      admFilterMode = 'all';
+      filterAllNumbersBtn.classList.add('active');
+      filterFreeNumbersBtn.classList.remove('active');
+      populateAdmNumberSelect(true);
+    });
+
+    filterFreeNumbersBtn.addEventListener('click', () => {
+      admFilterMode = 'free';
+      filterFreeNumbersBtn.classList.add('active');
+      filterAllNumbersBtn.classList.remove('active');
+      populateAdmNumberSelect(true);
+    });
+
+    admNumberSelect.addEventListener('change', syncAdmFormWithSelectedNumber);
+
+    btnSaveAdmNumber.addEventListener('click', async () => {
+      const numKey = admNumberSelect.value;
+      if (!numKey) return;
+
+      const status = admStatusSelect.value;
+      const buyerName = admBuyerName.value.trim();
+      const buyerPhone = admBuyerPhone.value.trim();
+
+      const updatedTaken = { ...raffleState.taken };
+      if (status === 'taken') {
+        updatedTaken[numKey] = {
+          name: buyerName || 'Reservado pelo ADM',
+          phone: buyerPhone || '',
+          updatedAt: new Date().toISOString()
+        };
+      } else {
+        delete updatedTaken[numKey];
+      }
+
+      admNumberFeedback.className = 'feedback-msg';
+      const ok = await persistRaffleState({
+        taken: updatedTaken,
+        winner: raffleState.winner,
+        coverImage: raffleState.coverImage
+      });
+
+      admNumberFeedback.classList.add(ok ? 'success' : 'error');
+      admNumberFeedback.textContent =
+        status === 'taken'
+          ? `Número ${padNum(numKey)} salvo como Comprado / Ocupado.`
+          : `Número ${padNum(numKey)} liberado como Disponível.`;
+    });
+
+    btnToggleAdmNumber.addEventListener('click', async () => {
+      const numKey = admNumberSelect.value;
+      if (!numKey) return;
+
+      const currentlyTaken = Boolean(raffleState.taken[numKey]);
+      const updatedTaken = { ...raffleState.taken };
+
+      if (currentlyTaken) {
+        delete updatedTaken[numKey];
+        admStatusSelect.value = 'available';
+      } else {
+        updatedTaken[numKey] = {
+          name: admBuyerName.value.trim() || 'Reservado pelo ADM',
+          phone: admBuyerPhone.value.trim() || '',
+          updatedAt: new Date().toISOString()
+        };
+        admStatusSelect.value = 'taken';
+      }
+
+      admNumberFeedback.className = 'feedback-msg';
+      const ok = await persistRaffleState({
+        taken: updatedTaken,
+        winner: raffleState.winner,
+        coverImage: raffleState.coverImage
+      });
+
+      admNumberFeedback.classList.add(ok ? 'success' : 'error');
+      admNumberFeedback.textContent = currentlyTaken
+        ? `Número ${padNum(numKey)} alterado para Disponível.`
+        : `Número ${padNum(numKey)} alterado para Comprado / Ocupado.`;
+    });
+
+    btnSaveWinner.addEventListener('click', async () => {
+      const num = Number(winnerNumberSelect.value || 1);
+      const wName = winnerNameInput.value.trim();
+      const wPhone = winnerPhoneInput.value.trim();
+
+      admWinnerFeedback.className = 'feedback-msg';
+      if (!wName) {
+        admWinnerFeedback.classList.add('error');
+        admWinnerFeedback.textContent = 'Informe o nome do ganhador antes de salvar.';
+        return;
+      }
+
+      const ok = await persistRaffleState({
+        taken: raffleState.taken,
+        winner: {
+          number: num,
+          name: wName,
+          phone: wPhone
+        },
+        coverImage: raffleState.coverImage
+      });
+
+      admWinnerFeedback.classList.add(ok ? 'success' : 'error');
+      admWinnerFeedback.textContent = ok
+        ? `Ganhador #${padNum(num)} (${wName}) salvo e exibido no site.`
+        : 'Salvo localmente; verifique a conexão com o Firestore.';
+    });
+
+    btnClearWinner.addEventListener('click', async () => {
+      winnerNameInput.value = '';
+      winnerPhoneInput.value = '';
+      admWinnerFeedback.className = 'feedback-msg';
+
+      const ok = await persistRaffleState({
+        taken: raffleState.taken,
+        winner: null,
+        coverImage: raffleState.coverImage
+      });
+
+      admWinnerFeedback.classList.add(ok ? 'success' : 'error');
+      admWinnerFeedback.textContent = 'Dados do ganhador removidos.';
+    });
+
+    const backup = loadLocalBackup();
+    if (backup) {
+      raffleState = backup;
+    }
+    renderAll();
+
+    onSnapshot(
+      raffleDocRef,
+      (snapshot) => {
+        setSyncBadge(true, '☁️ Firestore Online');
+        if (snapshot.exists()) {
+          const data = snapshot.data() || {};
+          raffleState = {
+            taken: data.taken && typeof data.taken === 'object' ? data.taken : {},
+            winner: data.winner || null,
+            coverImage: data.coverImage || DEFAULT_COVER_IMAGE
+          };
+          saveLocalBackup(raffleState);
+          renderAll();
+        } else {
+          setDoc(
+            raffleDocRef,
+            {
+              taken: raffleState.taken || {},
+              winner: raffleState.winner || null,
+              coverImage: raffleState.coverImage || DEFAULT_COVER_IMAGE,
+              updatedAt: new Date().toISOString()
+            },
+            { merge: true }
+          ).catch(() => {});
+        }
+      },
+      (error) => {
+        console.error('Erro no listener do Firestore:', error);
+        setSyncBadge(false, '⚠️ Modo Local');
+      }
+    );
+  </script>
+</body>
+</html>
