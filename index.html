@@ -2,7 +2,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
   <title>Rifa de Natal — Navalhas Barber Shop</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,10 +48,15 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
       scroll-behavior: smooth;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
     }
 
     body {
@@ -62,7 +70,11 @@
       min-height: 100vh;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-y;
       overflow-x: hidden;
+      width: 100%;
     }
 
     .christmas-lights {
@@ -232,7 +244,7 @@
       width: 100%;
       max-width: 960px;
       margin: 0 auto;
-      padding: 36px 16px 68px;
+      padding: 36px 12px 68px;
       position: relative;
       z-index: 10;
     }
@@ -339,7 +351,7 @@
       background: var(--bg-card);
       border: 1px solid rgba(212, 175, 55, 0.28);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 18px 16px;
       margin-top: 18px;
       box-shadow: var(--shadow-card);
     }
@@ -377,7 +389,7 @@
 
     .section-title {
       font-family: 'Cinzel', serif;
-      font-size: clamp(17px, 4vw, 22px);
+      font-size: clamp(18px, 4.2vw, 23px);
       font-weight: 700;
       color: var(--gold-bright);
       margin-bottom: 6px;
@@ -590,7 +602,7 @@
       flex-wrap: wrap;
       gap: 14px;
       margin-bottom: 16px;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-secondary);
     }
 
@@ -630,17 +642,19 @@
     .numbers-grid {
       display: grid;
       grid-template-columns: repeat(10, 1fr);
-      gap: 7px;
+      gap: 6px;
+      touch-action: manipulation;
     }
 
     .num-btn {
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 1 / 1.12;
+      min-height: 44px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(212, 175, 55, 0.34);
+      border: 1.2px solid rgba(212, 175, 55, 0.38);
       background: var(--bg-card-elevated);
       color: var(--text-primary);
       font-weight: 800;
-      font-size: clamp(12px, 2.8vw, 15px);
+      font-size: clamp(14px, 3.6vw, 18px);
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -648,6 +662,7 @@
       justify-content: center;
       transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
       user-select: none;
+      touch-action: manipulation;
     }
 
     .num-btn:hover:not(:disabled) {
@@ -657,7 +672,7 @@
     }
 
     .num-btn.selected {
-      background: linear-gradient(145deg, rgba(243, 210, 106, 0.3), rgba(225, 29, 72, 0.18));
+      background: linear-gradient(145deg, rgba(243, 210, 106, 0.34), rgba(225, 29, 72, 0.2));
       border: 2px solid var(--gold-bright);
       color: var(--gold-bright);
       box-shadow: 0 0 14px rgba(212, 175, 55, 0.28);
@@ -694,7 +709,7 @@
     }
 
     .num-btn.taken .sub-tag {
-      font-size: 8px;
+      font-size: 7.5px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: #3a3842;
@@ -763,14 +778,14 @@
       background: #0d0d11;
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 16px;
       outline: none;
       transition: border-color 0.2s ease;
     }
 
     input[type="file"] {
       padding: 10px;
-      font-size: 13px;
+      font-size: 14px;
     }
 
     input:focus,
@@ -958,8 +973,23 @@
     }
 
     @media (max-width: 640px) {
+      .container {
+        padding: 34px 8px 68px;
+      }
+
+      .card {
+        padding: 16px 10px;
+      }
+
       .numbers-grid {
-        gap: 5px;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+      }
+
+      .num-btn {
+        min-height: 54px;
+        aspect-ratio: 1 / 0.92;
+        font-size: 18px;
       }
 
       .stats-row {
@@ -1382,6 +1412,27 @@
     const btnClearWinner = document.getElementById('btnClearWinner');
     const admWinnerFeedback = document.getElementById('admWinnerFeedback');
     const occupiedListContainer = document.getElementById('occupiedListContainer');
+
+    let lastTouchEnd = 0;
+    document.addEventListener(
+      'touchend',
+      (event) => {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) {
+          event.preventDefault();
+        }
+        lastTouchEnd = now;
+      },
+      { passive: false }
+    );
+
+    document.addEventListener(
+      'gesturestart',
+      (event) => {
+        event.preventDefault();
+      },
+      { passive: false }
+    );
 
     btnVisitBarbershop.href = BARBERSHOP_URL;
     btnVisitBarbershop.addEventListener('click', (event) => {
