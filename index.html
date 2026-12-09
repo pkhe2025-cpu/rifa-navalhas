@@ -739,7 +739,8 @@
     }
 
     input,
-    select {
+    select,
+    textarea {
       width: 100%;
       padding: 12px 14px;
       border-radius: var(--radius-sm);
@@ -752,13 +753,20 @@
       transition: border-color 0.2s ease;
     }
 
+    textarea {
+      resize: vertical;
+      min-height: 112px;
+      line-height: 1.45;
+    }
+
     input[type="file"] {
       padding: 10px;
       font-size: 13px;
     }
 
     input:focus,
-    select:focus {
+    select:focus,
+    textarea:focus {
       border-color: var(--gold-bright);
     }
 
@@ -1143,8 +1151,45 @@
           Marcar ou Liberar Número (1 a 100)
         </h3>
         <p class="section-subtitle">
-          Os números já ocupados continuam visíveis na lista com o nome do comprador para facilitar a consulta e edição.
+          Escolha se o cliente veio por mensagem do WhatsApp ou se o Isaac vai preencher o nome e telefone manualmente.
         </p>
+
+        <div class="field">
+          <label for="admEntryModeSelect">Como o cliente foi registrado?</label>
+          <select id="admEntryModeSelect">
+            <option value="whatsapp">Colar Mensagem do WhatsApp</option>
+            <option value="manual">Cliente Manual (Sem mensagem — Isaac preenche nome e telefone)</option>
+          </select>
+        </div>
+
+        <div id="admWhatsappPasteBox">
+          <div class="field">
+            <label for="admWhatsappPasteInput">Colar Mensagem do WhatsApp</label>
+            <textarea
+              id="admWhatsappPasteInput"
+              placeholder="Ex.: Olá Isaac! Quero participar da *Rifa de Natal — Navalhas Barber Shop*.&#10;&#10;👤 *Nome:* Geovani&#10;📱 *Telefone:* 11969428501&#10;🎟️ *Números escolhidos:* 33&#10;💰 *Valor total (R$ 15,00/ponto):* R$ 15,00"
+            ></textarea>
+          </div>
+
+          <div class="adm-actions-row" style="margin-bottom: 14px;">
+            <button type="button" id="btnParseWhatsappMsg" class="btn-secondary">
+              📋 Preencher Campos da Mensagem
+            </button>
+            <button type="button" id="btnClearWhatsappPaste" class="btn-secondary">
+              Limpar Mensagem
+            </button>
+          </div>
+          <div id="admPasteFeedback" class="feedback-msg"></div>
+        </div>
+
+        <div id="admManualNoticeBox" style="display: none; margin-bottom: 12px;">
+          <p class="section-subtitle" style="margin-bottom: 8px; color: var(--gold-bright);">
+            ✍️ Modo manual ativo: escolha o número e a situação, e preencha o nome e o telefone do cliente abaixo.
+          </p>
+          <button type="button" id="btnPrepareManualClient" class="btn-secondary">
+            Limpar Nome e Telefone para Novo Cliente
+          </button>
+        </div>
 
         <div class="adm-filter-bar">
           <button type="button" id="filterAllNumbers" class="filter-pill active">
@@ -1171,7 +1216,7 @@
         <div class="form-grid">
           <div class="field">
             <label for="admBuyerName">Nome do comprador</label>
-            <input type="text" id="admBuyerName" placeholder="Ex.: Carlos Silva" />
+            <input type="text" id="admBuyerName" placeholder="Digite o nome do cliente" />
           </div>
           <div class="field">
             <label for="admBuyerPhone">Telefone do comprador</label>
@@ -1373,6 +1418,15 @@
     const btnResetCover = document.getElementById('btnResetCover');
     const admCoverFeedback = document.getElementById('admCoverFeedback');
 
+    const admEntryModeSelect = document.getElementById('admEntryModeSelect');
+    const admWhatsappPasteBox = document.getElementById('admWhatsappPasteBox');
+    const admManualNoticeBox = document.getElementById('admManualNoticeBox');
+    const btnPrepareManualClient = document.getElementById('btnPrepareManualClient');
+    const admWhatsappPasteInput = document.getElementById('admWhatsappPasteInput');
+    const btnParseWhatsappMsg = document.getElementById('btnParseWhatsappMsg');
+    const btnClearWhatsappPaste = document.getElementById('btnClearWhatsappPaste');
+    const admPasteFeedback = document.getElementById('admPasteFeedback');
+
     const filterAllNumbersBtn = document.getElementById('filterAllNumbers');
     const filterFreeNumbersBtn = document.getElementById('filterFreeNumbers');
     const admNumberSelect = document.getElementById('admNumberSelect');
@@ -1398,6 +1452,32 @@
       if (!opened) {
         window.location.href = BARBERSHOP_URL;
       }
+    });
+
+    function updateAdmEntryModeUI() {
+      const isManual = admEntryModeSelect.value === 'manual';
+      admWhatsappPasteBox.style.display = isManual ? 'none' : 'block';
+      admManualNoticeBox.style.display = isManual ? 'block' : 'none';
+      admPasteFeedback.textContent = '';
+    }
+
+    admEntryModeSelect.addEventListener('change', () => {
+      updateAdmEntryModeUI();
+      if (admEntryModeSelect.value === 'manual') {
+        admBuyerName.value = '';
+        admBuyerPhone.value = '';
+        admStatusSelect.value = 'taken';
+        admBuyerName.focus();
+      }
+    });
+
+    btnPrepareManualClient.addEventListener('click', () => {
+      admBuyerName.value = '';
+      admBuyerPhone.value = '';
+      admStatusSelect.value = 'taken';
+      admNumberFeedback.className = 'feedback-msg';
+      admNumberFeedback.textContent = 'Campos limpos para preencher manualmente o nome, telefone, número e situação.';
+      admBuyerName.focus();
     });
 
     function initSnowfall() {
@@ -1447,6 +1527,65 @@
         style: 'currency',
         currency: 'BRL'
       });
+    }
+
+    function parseWhatsappReservationMessage(rawText) {
+      const text = String(rawText || '').replace(/\r/g, '');
+      const cleanLine = (line) => line.replace(/^\s*[^\wÀ-ÿ*]+\s*/, '').trim();
+
+      let name = '';
+      let phone = '';
+      const numbers = [];
+
+      const lines = text.split('\n');
+      lines.forEach((line) => {
+        const normalized = line.replace(/\*/g, '').trim();
+        const nameMatch = normalized.match(/nome\s*:\s*(.+)$/i);
+        if (nameMatch) {
+          name = nameMatch[1].trim();
+        }
+
+        const phoneMatch = normalized.match(/telefone\s*:\s*(.+)$/i);
+        if (phoneMatch) {
+          phone = phoneMatch[1].trim();
+        }
+
+        const numsMatch = normalized.match(/n[úu]meros?\s*(?:escolhidos?)?\s*:\s*(.+)$/i);
+        if (numsMatch) {
+          const matches = numsMatch[1].match(/\b(100|[1-9]?\d)\b/g) || [];
+          matches.forEach((m) => {
+            const val = Number(m);
+            if (val >= 1 && val <= 100 && !numbers.includes(val)) {
+              numbers.push(val);
+            }
+          });
+        }
+      });
+
+      if (!name) {
+        const fallbackName = text.match(/\*?Nome\*?\s*:\s*([^\n*]+)/i);
+        if (fallbackName) name = cleanLine(fallbackName[1]);
+      }
+
+      if (!phone) {
+        const fallbackPhone = text.match(/\*?Telefone\*?\s*:\s*([^\n*]+)/i);
+        if (fallbackPhone) phone = cleanLine(fallbackPhone[1]);
+      }
+
+      if (numbers.length === 0) {
+        const fallbackNums = text.match(/\*?N[úu]meros?\s*escolhidos?\*?\s*:\s*([^\n*]+)/i);
+        if (fallbackNums) {
+          const matches = fallbackNums[1].match(/\b(100|[1-9]?\d)\b/g) || [];
+          matches.forEach((m) => {
+            const val = Number(m);
+            if (val >= 1 && val <= 100 && !numbers.includes(val)) {
+              numbers.push(val);
+            }
+          });
+        }
+      }
+
+      return { name, phone, numbers };
     }
 
     function saveLocalBackup(state) {
@@ -1810,6 +1949,7 @@
         admLoginBox.style.display = 'none';
         admDashboard.style.display = 'block';
         admLoginFeedback.textContent = '';
+        updateAdmEntryModeUI();
 
         const currentCover = raffleState.coverImage || DEFAULT_COVER_IMAGE;
         admCoverPreview.src = currentCover;
@@ -1834,6 +1974,49 @@
       if (e.key === 'Enter') {
         btnLoginAdm.click();
       }
+    });
+
+    btnParseWhatsappMsg.addEventListener('click', () => {
+      admPasteFeedback.className = 'feedback-msg';
+      const parsed = parseWhatsappReservationMessage(admWhatsappPasteInput.value);
+
+      if (!parsed.name && !parsed.phone && parsed.numbers.length === 0) {
+        admPasteFeedback.classList.add('error');
+        admPasteFeedback.textContent = 'Não foi possível identificar nome, telefone ou número na mensagem colada.';
+        return;
+      }
+
+      if (parsed.numbers.length > 0) {
+        const targetNum = String(parsed.numbers[0]);
+        const existsInSelect = Array.from(admNumberSelect.options).some((o) => o.value === targetNum);
+        if (!existsInSelect) {
+          admFilterMode = 'all';
+          filterAllNumbersBtn.classList.add('active');
+          filterFreeNumbersBtn.classList.remove('active');
+          populateAdmNumberSelect(false);
+        }
+        admNumberSelect.value = targetNum;
+      }
+
+      if (parsed.name) {
+        admBuyerName.value = parsed.name;
+      }
+      if (parsed.phone) {
+        admBuyerPhone.value = parsed.phone;
+      }
+
+      admPasteFeedback.classList.add('success');
+      const extraNums =
+        parsed.numbers.length > 1
+          ? ` (Outros números na mensagem: ${parsed.numbers.slice(1).map(padNum).join(', ')})`
+          : '';
+      admPasteFeedback.textContent = `Campos preenchidos! Confira a Situação e toque em "Salvar Alteração".${extraNums}`;
+    });
+
+    btnClearWhatsappPaste.addEventListener('click', () => {
+      admWhatsappPasteInput.value = '';
+      admPasteFeedback.className = 'feedback-msg';
+      admPasteFeedback.textContent = '';
     });
 
     admCoverFileInput.addEventListener('change', async (e) => {
