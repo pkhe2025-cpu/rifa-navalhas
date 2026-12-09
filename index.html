@@ -21,6 +21,9 @@
       --gold-muted: #8c6d1f;
       --christmas-red: #e11d48;
       --christmas-green: #16a34a;
+      --reserved-orange: #f97316;
+      --reserved-orange-bright: #fb923c;
+      --reserved-bg: rgba(249, 115, 22, 0.22);
       --text-primary: #f9f7f2;
       --text-secondary: #c5bfb0;
       --text-muted: #858075;
@@ -614,6 +617,11 @@
       border: 1.5px solid var(--gold-bright);
     }
 
+    .swatch.reserved {
+      background: var(--reserved-bg);
+      border: 1.5px solid var(--reserved-orange-bright);
+    }
+
     .swatch.taken {
       background: var(--taken-bg);
       border: 1px solid var(--taken-border);
@@ -655,8 +663,27 @@
       box-shadow: 0 0 14px rgba(212, 175, 55, 0.28);
     }
 
+    .num-btn.reserved,
+    .num-btn.reserved:disabled {
+      background: linear-gradient(145deg, rgba(249, 115, 22, 0.28), rgba(194, 65, 12, 0.18));
+      border: 1.5px solid var(--reserved-orange-bright);
+      color: #ffedd5;
+      cursor: not-allowed;
+      opacity: 0.96;
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.24);
+      transform: none;
+    }
+
+    .num-btn.reserved .sub-tag {
+      font-size: 7px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #fdba74;
+      margin-top: 1px;
+    }
+
     .num-btn.taken,
-    .num-btn:disabled {
+    .num-btn.taken:disabled {
       background: var(--taken-bg);
       border: 1px solid var(--taken-border);
       color: var(--taken-text);
@@ -913,6 +940,17 @@
       font-size: 14px;
     }
 
+    .occupied-item strong.is-reserved {
+      color: var(--reserved-orange-bright);
+    }
+
+    .occupied-item .status-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
     .fx-paused .christmas-lights,
     .fx-paused .snow-layer,
     .fx-paused .sleigh-track {
@@ -992,7 +1030,7 @@
           <div class="value" id="statAvailable">100</div>
         </div>
         <div class="stat-box">
-          <div class="label">Escolhidos</div>
+          <div class="label">Res./Ocup.</div>
           <div class="value" id="statTaken">0</div>
         </div>
         <div class="stat-box">
@@ -1119,10 +1157,10 @@
         <div class="adm-divider"></div>
 
         <h3 style="font-size:16px;color:var(--gold-bright);margin-bottom:8px;">
-          Marcar ou Liberar Número (1 a 100)
+          Marcar, Reservar ou Liberar Número (1 a 100)
         </h3>
         <p class="section-subtitle">
-          Escolha o número, a situação da reserva e preencha manualmente o nome da pessoa.
+          Use <strong>Reservado (Aguardando Pagamento)</strong> para deixar o número em <strong>laranja</strong> enquanto não foi pago ainda.
         </p>
 
         <div class="adm-filter-bar">
@@ -1142,6 +1180,7 @@
         <div class="field">
           <label for="admStatusSelect">Situação da reserva</label>
           <select id="admStatusSelect">
+            <option value="reserved">Reservado (Aguardando Pagamento — Laranja)</option>
             <option value="taken">Comprado / Ocupado</option>
             <option value="available">Disponível / Livre</option>
           </select>
@@ -1155,7 +1194,7 @@
         <div class="adm-actions-row">
           <button type="button" id="btnSaveAdmNumber" class="btn-gold">Salvar Alteração</button>
           <button type="button" id="btnToggleAdmNumber" class="btn-secondary">
-            Alternar Comprado / Livre
+            Alternar Situação
           </button>
         </div>
         <div id="admNumberFeedback" class="feedback-msg"></div>
@@ -1188,7 +1227,7 @@
         <div class="adm-divider"></div>
 
         <h3 style="font-size:16px;color:var(--gold-bright);">
-          Números Ocupados / Comprados
+          Números Reservados e Comprados
         </h3>
         <div id="occupiedListContainer" class="occupied-list"></div>
       </div>
@@ -1197,13 +1236,14 @@
     <section id="boardSection" class="card">
       <h2 class="section-title">Escolha Seu Número (01 a 100)</h2>
       <p class="section-subtitle">
-        Números escuros já foram escolhidos por outros clientes. Toque nos números disponíveis para selecionar.
+        Números em <strong>laranja</strong> estão reservados aguardando pagamento; números escuros já foram pagos/ocupados. Toque nos disponíveis para selecionar.
       </p>
 
       <div class="legend">
         <span class="legend-item"><span class="swatch available"></span> Disponível</span>
         <span class="legend-item"><span class="swatch selected"></span> Selecionado por você</span>
-        <span class="legend-item"><span class="swatch taken"></span> Já escolhido / Ocupado</span>
+        <span class="legend-item"><span class="swatch reserved"></span> Reservado (Não pago)</span>
+        <span class="legend-item"><span class="swatch taken"></span> Comprado / Ocupado</span>
       </div>
 
       <div id="numbersGrid" class="numbers-grid" role="grid" aria-label="Números da rifa de 1 a 100"></div>
@@ -1401,6 +1441,18 @@
       });
     }
 
+    function normalizeEntryStatus(info) {
+      if (!info) return 'available';
+      if (info.status === 'reserved') return 'reserved';
+      return 'taken';
+    }
+
+    function statusLabel(status) {
+      if (status === 'reserved') return 'RESERVADO (NÃO PAGO)';
+      if (status === 'taken') return 'OCUPADO';
+      return 'LIVRE';
+    }
+
     function saveLocalBackup(state) {
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
@@ -1496,8 +1548,9 @@
         const opt = document.createElement('option');
         opt.value = String(i);
         const buyer = raffleState.taken[String(i)];
+        const st = normalizeEntryStatus(buyer);
         opt.textContent = buyer
-          ? `Número ${padNum(i)} — ${buyer.name || 'Ocupado'}`
+          ? `Número ${padNum(i)} — ${buyer.name || 'Sem nome'} (${statusLabel(st)})`
           : `Número ${padNum(i)} — Livre`;
         winnerNumberSelect.appendChild(opt);
       }
@@ -1514,16 +1567,17 @@
       for (let i = 1; i <= 100; i++) {
         const key = String(i);
         const info = raffleState.taken[key];
-        const isTaken = Boolean(info);
+        const st = normalizeEntryStatus(info);
+        const isUnavailable = st !== 'available';
 
-        if (admFilterMode === 'free' && isTaken) {
+        if (admFilterMode === 'free' && isUnavailable) {
           continue;
         }
 
         const opt = document.createElement('option');
         opt.value = key;
-        opt.textContent = isTaken
-          ? `Número ${padNum(i)} • OCUPADO (${info.name || 'Sem nome'})`
+        opt.textContent = isUnavailable
+          ? `Número ${padNum(i)} • ${statusLabel(st)} (${info.name || 'Sem nome'})`
           : `Número ${padNum(i)} • Livre`;
         admNumberSelect.appendChild(opt);
         addedCount++;
@@ -1549,8 +1603,9 @@
       const numKey = admNumberSelect.value;
       if (!numKey) return;
       const info = raffleState.taken[numKey];
-      if (info) {
-        admStatusSelect.value = 'taken';
+      const st = normalizeEntryStatus(info);
+      if (st !== 'available') {
+        admStatusSelect.value = st;
         admBuyerName.value = info.name || '';
       } else {
         admStatusSelect.value = 'available';
@@ -1560,13 +1615,16 @@
 
     function renderGrid() {
       numbersGrid.innerHTML = '';
-      let takenCount = 0;
+      let blockedCount = 0;
 
       for (let i = 1; i <= 100; i++) {
         const key = String(i);
-        const isTaken = Boolean(raffleState.taken[key]);
-        if (isTaken) {
-          takenCount++;
+        const info = raffleState.taken[key];
+        const st = normalizeEntryStatus(info);
+        const isBlocked = st !== 'available';
+
+        if (isBlocked) {
+          blockedCount++;
           selectedNumbers.delete(i);
         }
 
@@ -1574,9 +1632,13 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'num-btn';
-        btn.setAttribute('aria-label', `Número ${padNum(i)} ${isTaken ? 'ocupado' : 'disponível'}`);
+        btn.setAttribute('aria-label', `Número ${padNum(i)} ${statusLabel(st)}`);
 
-        if (isTaken) {
+        if (st === 'reserved') {
+          btn.disabled = true;
+          btn.classList.add('reserved');
+          btn.innerHTML = `<span>${padNum(i)}</span><span class="sub-tag">Reservado</span>`;
+        } else if (st === 'taken') {
           btn.disabled = true;
           btn.classList.add('taken');
           btn.innerHTML = `<span>${padNum(i)}</span><span class="sub-tag">Ocupado</span>`;
@@ -1599,8 +1661,8 @@
         numbersGrid.appendChild(btn);
       }
 
-      statTaken.textContent = String(takenCount);
-      statAvailable.textContent = String(100 - takenCount);
+      statTaken.textContent = String(blockedCount);
+      statAvailable.textContent = String(100 - blockedCount);
     }
 
     function renderSelectionSummary() {
@@ -1639,18 +1701,23 @@
 
       if (keys.length === 0) {
         occupiedListContainer.innerHTML =
-          '<p style="font-size:13px;color:var(--text-muted);">Nenhum número marcado como ocupado até o momento.</p>';
+          '<p style="font-size:13px;color:var(--text-muted);">Nenhum número reservado ou ocupado até o momento.</p>';
         return;
       }
 
       occupiedListContainer.innerHTML = '';
       keys.forEach((num) => {
         const info = raffleState.taken[String(num)];
+        const st = normalizeEntryStatus(info);
+        const isReserved = st === 'reserved';
         const row = document.createElement('div');
         row.className = 'occupied-item';
 
         const textWrap = document.createElement('div');
-        textWrap.innerHTML = `<strong>#${padNum(num)} — ${escapeHtml(info.name || 'Comprador não informado')}</strong>`;
+        textWrap.innerHTML = `
+          <strong class="${isReserved ? 'is-reserved' : ''}">#${padNum(num)} — ${escapeHtml(info.name || 'Sem nome')}</strong>
+          <span class="status-sub">${isReserved ? '🟠 Reservado (Não pago ainda)' : '⚫ Comprado / Ocupado'}</span>
+        `;
 
         const editBtn = document.createElement('button');
         editBtn.type = 'button';
@@ -1871,9 +1938,10 @@
       const buyerName = admBuyerName.value.trim();
 
       const updatedTaken = { ...raffleState.taken };
-      if (status === 'taken') {
+      if (status === 'reserved' || status === 'taken') {
         updatedTaken[numKey] = {
-          name: buyerName || 'Reservado pelo ADM',
+          name: buyerName || (status === 'reserved' ? 'Reservado (Não pago)' : 'Reservado pelo ADM'),
+          status: status,
           updatedAt: new Date().toISOString()
         };
       } else {
@@ -1888,30 +1956,43 @@
       });
 
       admNumberFeedback.classList.add(ok ? 'success' : 'error');
-      admNumberFeedback.textContent =
-        status === 'taken'
-          ? `Número ${padNum(numKey)} salvo como Comprado / Ocupado.`
-          : `Número ${padNum(numKey)} liberado como Disponível.`;
+      if (status === 'reserved') {
+        admNumberFeedback.textContent = `Número ${padNum(numKey)} salvo como Reservado (laranja — aguardando pagamento).`;
+      } else if (status === 'taken') {
+        admNumberFeedback.textContent = `Número ${padNum(numKey)} salvo como Comprado / Ocupado.`;
+      } else {
+        admNumberFeedback.textContent = `Número ${padNum(numKey)} liberado como Disponível.`;
+      }
     });
 
     btnToggleAdmNumber.addEventListener('click', async () => {
       const numKey = admNumberSelect.value;
       if (!numKey) return;
 
-      const currentlyTaken = Boolean(raffleState.taken[numKey]);
+      const currentStatus = normalizeEntryStatus(raffleState.taken[numKey]);
       const updatedTaken = { ...raffleState.taken };
+      let nextStatus = 'reserved';
 
-      if (currentlyTaken) {
-        delete updatedTaken[numKey];
-        admStatusSelect.value = 'available';
-      } else {
+      if (currentStatus === 'available') {
+        nextStatus = 'reserved';
         updatedTaken[numKey] = {
-          name: admBuyerName.value.trim() || 'Reservado pelo ADM',
+          name: admBuyerName.value.trim() || 'Reservado (Não pago)',
+          status: 'reserved',
           updatedAt: new Date().toISOString()
         };
-        admStatusSelect.value = 'taken';
+      } else if (currentStatus === 'reserved') {
+        nextStatus = 'taken';
+        updatedTaken[numKey] = {
+          name: admBuyerName.value.trim() || 'Comprado / Ocupado',
+          status: 'taken',
+          updatedAt: new Date().toISOString()
+        };
+      } else {
+        nextStatus = 'available';
+        delete updatedTaken[numKey];
       }
 
+      admStatusSelect.value = nextStatus;
       admNumberFeedback.className = 'feedback-msg';
       const ok = await persistRaffleState({
         taken: updatedTaken,
@@ -1920,9 +2001,13 @@
       });
 
       admNumberFeedback.classList.add(ok ? 'success' : 'error');
-      admNumberFeedback.textContent = currentlyTaken
-        ? `Número ${padNum(numKey)} alterado para Disponível.`
-        : `Número ${padNum(numKey)} alterado para Comprado / Ocupado.`;
+      if (nextStatus === 'reserved') {
+        admNumberFeedback.textContent = `Número ${padNum(numKey)} alterado para Reservado (laranja).`;
+      } else if (nextStatus === 'taken') {
+        admNumberFeedback.textContent = `Número ${padNum(numKey)} alterado para Comprado / Ocupado.`;
+      } else {
+        admNumberFeedback.textContent = `Número ${padNum(numKey)} alterado para Disponível.`;
+      }
     });
 
     btnSaveWinner.addEventListener('click', async () => {
