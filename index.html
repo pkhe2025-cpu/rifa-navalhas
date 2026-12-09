@@ -62,7 +62,6 @@
       overflow-x: hidden;
     }
 
-    /* Varal de luzes natalinas no topo */
     .christmas-lights {
       position: fixed;
       top: 0;
@@ -142,7 +141,6 @@
       }
     }
 
-    /* Neve e bolinhas caindo */
     .snow-layer {
       position: fixed;
       inset: 0;
@@ -175,7 +173,6 @@
       }
     }
 
-    /* Papai Noel no trenó voando pelo site */
     .sleigh-track {
       position: fixed;
       top: 56px;
@@ -451,8 +448,8 @@
       width: 100%;
       padding: 13px 18px;
       border-radius: var(--radius-md);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(22, 163, 74, 0.16));
-      border: 1px solid rgba(245, 214, 107, 0.55);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(22, 163, 74, 0.18));
+      border: 1px solid rgba(245, 214, 107, 0.58);
       color: var(--gold-bright);
       font-size: 14px;
       font-weight: 800;
@@ -461,11 +458,12 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      cursor: pointer;
       transition: background 0.2s ease, transform 0.15s ease;
     }
 
     .btn-barbershop-gold:hover {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.32), rgba(22, 163, 74, 0.24));
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.34), rgba(22, 163, 74, 0.26));
       transform: translateY(-1px);
     }
 
@@ -483,6 +481,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      cursor: pointer;
       transition: background 0.2s ease;
     }
 
@@ -957,7 +956,6 @@
   </style>
 </head>
 <body>
-  <!-- Luzes natalinas animadas no topo -->
   <div class="christmas-lights" aria-hidden="true">
     <span class="bulb red"></span>
     <span class="bulb gold"></span>
@@ -976,10 +974,8 @@
     <span class="bulb green"></span>
   </div>
 
-  <!-- Neve e bolinhas brilhantes caindo -->
   <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
 
-  <!-- Papai Noel no trenó voando pelo site -->
   <div class="sleigh-track" aria-hidden="true">
     <div class="sleigh-flyer">
       <span>🦌🛷🎅</span>
@@ -1031,14 +1027,16 @@
           🎯 Escolher Meu Número Agora
         </button>
         <a
+          id="btnVisitBarbershop"
           class="btn-barbershop-gold"
-          href="https://navalhas-golden-chair-booking.lovable.app"
+          href="https://navalhasbarbershop.github.io/"
           target="_blank"
           rel="noopener noreferrer"
         >
           ✂️ Conhecer o Site da Barbearia &amp; Fazer Reserva
         </a>
         <a
+          id="btnDirectWhatsapp"
           class="btn-whatsapp-outline"
           href="https://wa.me/5511910249213?text=Ol%C3%A1%20Isaac%2C%20quero%20participar%20da%20Rifa%20de%20Natal%20da%20Navalhas%20Barber%20Shop!"
           target="_blank"
@@ -1307,6 +1305,7 @@
     const UNIT_PRICE = 15;
     const ADM_PASSCODE = '101010';
     const WHATSAPP_NUMBER = '5511910249213';
+    const BARBERSHOP_URL = 'https://navalhasbarbershop.github.io/';
     const DEFAULT_COVER_IMAGE = '1000604535.jpg';
     const LOCAL_STORAGE_KEY = 'rifa_navalhas_natal_v1';
 
@@ -1337,6 +1336,7 @@
 
     const snowLayer = document.getElementById('snowLayer');
     const btnToggleFx = document.getElementById('btnToggleFx');
+    const btnVisitBarbershop = document.getElementById('btnVisitBarbershop');
     const syncStatusBadge = document.getElementById('syncStatusBadge');
     const statAvailable = document.getElementById('statAvailable');
     const statTaken = document.getElementById('statTaken');
@@ -1391,7 +1391,15 @@
     const admWinnerFeedback = document.getElementById('admWinnerFeedback');
     const occupiedListContainer = document.getElementById('occupiedListContainer');
 
-    // Cria flocos de neve / bolinhas leves caindo
+    btnVisitBarbershop.href = BARBERSHOP_URL;
+    btnVisitBarbershop.addEventListener('click', (event) => {
+      event.preventDefault();
+      const opened = window.open(BARBERSHOP_URL, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = BARBERSHOP_URL;
+      }
+    });
+
     function initSnowfall() {
       const glyphs = ['❄', '•', '✦', '❅'];
       const count = 26;
